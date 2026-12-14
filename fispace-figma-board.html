@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FISpace — Figma Design Board (Siap Import html.to.design)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #E8EDF4;
+      color: #0F172A;
+    }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      flex-shrink: 0;
+      border-radius: 36px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+  </style>
+</head>
+<body class="p-12 min-w-[2150px]">
+
+  <!-- CANVAS HEADER -->
+  <header class="mb-10 flex items-end justify-between border-b-2 border-slate-300 pb-6">
+    <div>
+      <div class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#1B365D] mb-2">UI/UX DESIGN BOARD · KELOMPOK 7 (SUKSES LANCAR REJEKI)</div>
+      <h1 class="text-5xl font-extrabold tracking-tight text-[#0F172A]">FISPACE</h1>
+      <p class="text-base text-slate-600 mt-1">Pelacakan Ruang Kelas Kosong Real-Time Ala XXI, Quick-Report Sarpras QR, &amp; Direktori Gedung FIS Universitas Negeri Malang</p>
+    </div>
+    <div class="text-right text-xs text-slate-500 font-medium">
+      <div class="font-bold text-slate-700">Viewport Standar: 390 &times; 844 px (Mobile-First)</div>
+      <div>Design System · 5 Layar Inti (Light Mode) · 1 Varian Dark Mode</div>
+    </div>
+  </header>
+
+  <!-- ==================== ROW 1: DESIGN SYSTEM + DARK MODE VARIANT ==================== -->
+  <section class="mb-14">
+    <div class="text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-4">Bagian 1 — Sistem Desain (Design System) &amp; Varian Mode Gelap</div>
+    <div class="flex items-start gap-10">
+
+      <!-- DESIGN SYSTEM BOARD -->
+      <div class="w-[1520px] rounded-3xl bg-white p-10 border border-slate-300 shadow-lg">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-5 mb-7">
+          <div>
+            <h2 class="text-2xl font-extrabold text-[#1B365D]">Sistem Desain FISpace</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Kontras tinggi WCAG 2.2 AAA, pembeda status non-warna (warna + ikon + garis 3D + teks), dan navigasi satu ibu jari.</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Kontras Utama 17,06 : 1 (AAA)</span>
+        </div>
+
+        <!-- 1. WARNA -->
+        <div class="mb-8">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">1. Palet Warna Semantik</div>
+          <div class="grid grid-cols-6 gap-4">
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#1B365D"></div>
+              <div class="text-sm font-bold">Academic Navy</div>
+              <div class="text-xs font-mono-code text-slate-500">#1B365D · Primer</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#10B981"></div>
+              <div class="text-sm font-bold">Emerald Kosong</div>
+              <div class="text-xs font-mono-code text-slate-500">#10B981 · Available</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#EF4444"></div>
+              <div class="text-sm font-bold">Crimson Reguler</div>
+              <div class="text-xs font-mono-code text-slate-500">#EF4444 · Terpakai</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#F59E0B"></div>
+              <div class="text-sm font-bold">Amber Pengganti</div>
+              <div class="text-xs font-mono-code text-slate-500">#F59E0B · Booked</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5 border border-slate-300" style="background:#F8FAFC"></div>
+              <div class="text-sm font-bold">Slate Surface</div>
+              <div class="text-xs font-mono-code text-slate-500">#F8FAFC · Latar Light</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#0B1120"></div>
+              <div class="text-sm font-bold">Deep Slate</div>
+              <div class="text-xs font-mono-code text-slate-500">#0B1120 · Latar Dark</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. STATUS RUANGAN (NON-WARNA) -->
+        <div class="mb-8">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">2. Status Okupansi Ruang (Warna + Border 3D + Ikon + Label)</div>
+          <div class="grid grid-cols-3 gap-5">
+            <div class="p-4 rounded-2xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-[5px] text-[#065F46]">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-mono-code text-base font-extrabold">A1.402</span>
+                <span class="text-xs font-bold">✓ Kosong</span>
+              </div>
+              <div class="text-xs">Tersedia untuk diklaim · Rasio teks 7,29:1 (AAA)</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FEF2F2] border-2 border-red-400 border-b-[5px] text-[#991B1B]">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-mono-code text-base font-extrabold">A1.401</span>
+                <span class="text-xs font-bold">✕ Reguler</span>
+              </div>
+              <div class="text-xs">Sedang dipakai jadwal SIAKAD · Rasio teks 7,60:1 (AAA)</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FFFBEB] border-2 border-amber-500 border-b-[5px] text-[#92400E]">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-mono-code text-base font-extrabold">A1.403</span>
+                <span class="text-xs font-bold">★ Pengganti</span>
+              </div>
+              <div class="text-xs">Diklaim kelas pengganti real-time · Rasio teks 6,84:1 (AA)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. TIPOGRAFI & KOMPONEN TOMBOL -->
+        <div class="grid grid-cols-2 gap-8">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">3. Tipografi</div>
+            <div class="space-y-2.5">
+              <div>
+                <div class="text-2xl font-extrabold text-[#0F172A]">Judul Layar · 22px ExtraBold</div>
+                <div class="text-xs text-slate-500">Plus Jakarta Sans · Header halaman &amp; nama ruang</div>
+              </div>
+              <div>
+                <div class="font-mono-code text-lg font-extrabold text-[#1B365D]">A1.402 · A1.602 · #FIS-104</div>
+                <div class="text-xs text-slate-500">JetBrains Mono 16–20px · Kode ruang &amp; nomor tiket sarpras</div>
+              </div>
+              <div>
+                <div class="text-sm font-medium text-slate-700">Teks isi reguler 14px dan label status 12px SemiBold agar cepat dipindai saat berjalan antar-lantai.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">4. Tombol &amp; Chip Kendala (Target &ge; 44–48px)</div>
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <div class="px-5 py-3 rounded-xl bg-[#1B365D] text-white text-xs font-bold">Tombol Primer (Klaim)</div>
+              <div class="px-5 py-3 rounded-xl bg-[#FF6B4A] text-white text-xs font-bold">Aksi Lapor Sarpras</div>
+              <div class="px-5 py-3 rounded-xl bg-white border-2 border-[#1B365D] text-[#1B365D] text-xs font-bold">Tombol Sekunder</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl bg-[#1B365D] text-white text-xs font-bold">✓ Remot AC Hilang (Terpilih)</span>
+              <span class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">Proyektor Mati (Biasa)</span>
+              <span class="px-3.5 py-2 rounded-xl bg-amber-100 border border-amber-400 text-amber-900 text-xs font-bold">⚠️ Tanpa Plang</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DARK MODE HIGHLIGHT FRAME (390x844) -->
+      <div>
+        <div class="text-xs font-bold text-slate-600 mb-2">Varian Mode Gelap · Live Room Grid (390 &times; 844)</div>
+        <div class="mobile-frame bg-[#0B1120] text-slate-100 border-slate-700">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-300">
+            <span>09:14</span><span>5G · 89%</span>
+          </div>
+          <div class="px-5 flex-1">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="text-lg font-extrabold">Live Room Grid</div>
+                <div class="text-xs text-slate-400">Jumat · Jam 3–4 (09.00) · Dark Mode</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-bold">🌙 Gelap</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 mb-4">
+              <div class="py-2 rounded-xl bg-slate-800 text-center text-xs font-bold text-slate-300">Lt. 3</div>
+              <div class="py-2 rounded-xl bg-sky-500 text-center text-xs font-extrabold text-slate-950">Lt. 4</div>
+              <div class="py-2 rounded-xl bg-slate-800 text-center text-xs font-bold text-slate-300">Lt. 5</div>
+              <div class="py-2 rounded-xl bg-slate-800 text-center text-xs font-bold text-slate-300">Lt. 6</div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="p-3.5 rounded-2xl bg-red-950/60 border-2 border-red-500 border-b-[5px] text-red-200">
+                <div class="font-mono-code text-base font-extrabold">A1.401</div>
+                <div class="text-[11px] font-bold mt-1">Reguler</div>
+                <div class="text-[11px] opacity-80">Sosiologi Pedesaan</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-950/60 border-2 border-emerald-400 border-b-[5px] text-emerald-200">
+                <div class="font-mono-code text-base font-extrabold">A1.402</div>
+                <div class="text-[11px] font-bold mt-1">Kosong ✓</div>
+                <div class="text-[11px] opacity-80">Kosong s.d. 12.20</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-950/60 border-2 border-amber-400 border-b-[5px] text-amber-200">
+                <div class="font-mono-code text-base font-extrabold">A1.403</div>
+                <div class="text-[11px] font-bold mt-1">Pengganti ★</div>
+                <div class="text-[11px] opacity-80">Teori Komunikasi</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-950/60 border-2 border-emerald-400 border-b-[5px] text-emerald-200">
+                <div class="font-mono-code text-base font-extrabold">A1.404</div>
+                <div class="text-[11px] font-bold mt-1">Kosong ✓</div>
+                <div class="text-[11px] opacity-80">Kosong s.d. 13.10</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-red-950/60 border-2 border-red-500 border-b-[5px] text-red-200">
+                <div class="font-mono-code text-base font-extrabold">A1.405</div>
+                <div class="text-[11px] font-bold mt-1">Reguler</div>
+                <div class="text-[11px] opacity-80">Historiografi</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-950/60 border-2 border-emerald-400 border-b-[5px] text-emerald-200">
+                <div class="font-mono-code text-base font-extrabold">A1.406</div>
+                <div class="text-[11px] font-bold mt-1">Kosong ✓</div>
+                <div class="text-[11px] opacity-80">Kosong s.d. 11.30</div>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#162032] border border-slate-700 text-xs text-slate-300">
+              Nyaman digunakan di dalam kelas dengan lampu proyektor redup (Kontras teks 17,19 : 1 AAA).
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-800 bg-[#0F172A] grid grid-cols-4 text-center text-[10px] font-bold">
+            <div class="text-slate-500">🏠<br/>Beranda</div>
+            <div class="text-sky-400">🪑<br/>Ruang</div>
+            <div class="text-slate-500">🛠️<br/>Sarpras</div>
+            <div class="text-slate-500">🗺️<br/>Peta FIS</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== ROW 2: 5 CORE MOBILE SCREENS (390x844) ==================== -->
+  <section>
+    <div class="text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-4">Bagian 2 — 5 Layar Utama Prototipe Mobile FISpace (390 &times; 844 px)</div>
+    <div class="flex items-start gap-8">
+
+      <!-- FRAME 01: BERANDA -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">01 · Beranda &amp; Info Lift</div>
+        <div class="mobile-frame bg-[#F8FAFC]">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700">
+            <span>09:14</span><span>5G · 89%</span>
+          </div>
+          <div class="px-5 flex-1">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="text-xs text-slate-500 font-semibold">Halo, Nadia · Pend. Sosiologi</div>
+                <div class="text-xl font-extrabold text-[#0F172A]">FISpace UM</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">⚠️ Lift Lt.1 Perawatan</span>
+            </div>
+
+            <div class="p-5 rounded-3xl bg-[#1B365D] text-white mb-5 shadow-md">
+              <div class="text-xs text-blue-200 font-semibold">Jumat · Jam Ke-3 (09.00)</div>
+              <div class="font-mono-code text-4xl font-extrabold mt-1">10 Ruang</div>
+              <div class="text-xs text-blue-100 mt-1 mb-4">Kosong dan siap pakai di Lantai 3–6 sekarang</div>
+              <div class="w-full py-3 rounded-xl bg-emerald-500 text-white text-center text-xs font-extrabold">Cari Ruang Kosong Ala XXI →</div>
+            </div>
+
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Aksi Cepat</div>
+            <div class="grid grid-cols-3 gap-2.5 mb-5 text-center">
+              <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+                <div class="text-xl mb-1">🪑</div>
+                <div class="text-[11px] font-bold">Klaim Ruang</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+                <div class="text-xl mb-1">📷</div>
+                <div class="text-[11px] font-bold">Scan QR</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+                <div class="text-xl mb-1">🗺️</div>
+                <div class="text-[11px] font-bold">Peta FIS</div>
+              </div>
+            </div>
+
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Status Berjalan</div>
+            <div class="p-4 rounded-2xl bg-[#FFFBEB] border border-amber-400 text-[#92400E] mb-3">
+              <div class="text-xs font-extrabold">🟡 Klaim Pengganti: A1.402 (Lt. 4)</div>
+              <div class="text-[11px] mt-0.5">Metode Penelitian Sosial · 09.00–10.40</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-400 text-[#065F46]">
+              <div class="text-xs font-extrabold">🛠️ Tiket #FIS-104 · A1.602</div>
+              <div class="text-[11px] mt-0.5">Remot AC Hilang · Petugas lobi menuju Lt. 6</div>
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-200 bg-white grid grid-cols-4 text-center text-[10px] font-bold">
+            <div class="text-[#1B365D]">🏠<br/>Beranda</div>
+            <div class="text-slate-400">🪑<br/>Ruang</div>
+            <div class="text-slate-400">🛠️<br/>Sarpras</div>
+            <div class="text-slate-400">🗺️<br/>Peta FIS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 02: LIVE ROOM GRID -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">02 · Live Room Grid (Ala XXI)</div>
+        <div class="mobile-frame bg-[#F8FAFC]">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700">
+            <span>09:14</span><span>5G · 89%</span>
+          </div>
+          <div class="px-5 flex-1">
+            <div class="mb-3">
+              <div class="text-xl font-extrabold">Live Room Grid</div>
+              <div class="text-xs text-slate-500">Jumat · Jam 3–4 (09.00) · Update Real-Time</div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 mb-3">
+              <div class="py-2 rounded-xl bg-slate-200 text-center text-xs font-bold text-slate-700">Lt. 3</div>
+              <div class="py-2 rounded-xl bg-[#1B365D] text-center text-xs font-extrabold text-white">Lt. 4</div>
+              <div class="py-2 rounded-xl bg-slate-200 text-center text-xs font-bold text-slate-700">Lt. 5</div>
+              <div class="py-2 rounded-xl bg-slate-200 text-center text-xs font-bold text-slate-700">Lt. 6</div>
+            </div>
+            <div class="flex justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 text-[11px] font-bold mb-4">
+              <span class="text-emerald-700">● Kosong</span>
+              <span class="text-red-700">● Reguler</span>
+              <span class="text-amber-700">● Pengganti</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="p-3.5 rounded-2xl bg-[#FEF2F2] border-2 border-red-400 border-b-[5px] text-[#991B1B]">
+                <div class="flex justify-between"><span class="font-mono-code text-base font-extrabold">A1.401</span><span>❄️📽️</span></div>
+                <div class="text-[11px] font-bold mt-1">Reguler</div>
+                <div class="text-[11px] opacity-80">Sosiologi Pedesaan</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-[5px] text-[#065F46]">
+                <div class="flex justify-between"><span class="font-mono-code text-base font-extrabold">A1.402</span><span>❄️📽️</span></div>
+                <div class="text-[11px] font-bold mt-1">Kosong ✓</div>
+                <div class="text-[11px] opacity-80">Kosong s.d. 12.20</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#FFFBEB] border-2 border-amber-500 border-b-[5px] text-[#92400E]">
+                <div class="flex justify-between"><span class="font-mono-code text-base font-extrabold">A1.403</span><span>❄️📽️</span></div>
+                <div class="text-[11px] font-bold mt-1">Pengganti ★</div>
+                <div class="text-[11px] opacity-80">Teori Komunikasi</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-[5px] text-[#065F46]">
+                <div class="flex justify-between"><span class="font-mono-code text-base font-extrabold">A1.404</span><span>❄️📽️</span></div>
+                <div class="text-[11px] font-bold mt-1">Kosong ✓</div>
+                <div class="text-[11px] opacity-80">Kosong s.d. 13.10</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#FEF2F2] border-2 border-red-400 border-b-[5px] text-[#991B1B]">
+                <div class="flex justify-between"><span class="font-mono-code text-base font-extrabold">A1.405</span><span>❄️📽️</span></div>
+                <div class="text-[11px] font-bold mt-1">Reguler</div>
+                <div class="text-[11px] opacity-80">Historiografi</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-[5px] text-[#065F46]">
+                <div class="flex justify-between"><span class="font-mono-code text-base font-extrabold">A1.406</span><span>❄️⚠️</span></div>
+                <div class="text-[11px] font-bold mt-1">Kosong ✓</div>
+                <div class="text-[11px] opacity-80">Kosong s.d. 11.30</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-[#1B365D] font-semibold">
+              Ketuk kartu berwarna hijau untuk melihat kesiapan alat &amp; klaim kelas pengganti.
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-200 bg-white grid grid-cols-4 text-center text-[10px] font-bold">
+            <div class="text-slate-400">🏠<br/>Beranda</div>
+            <div class="text-[#1B365D]">🪑<br/>Ruang</div>
+            <div class="text-slate-400">🛠️<br/>Sarpras</div>
+            <div class="text-slate-400">🗺️<br/>Peta FIS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 03: BOTTOM SHEET KLAIM RUANG -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">03 · Bottom Sheet Klaim Ruang</div>
+        <div class="mobile-frame bg-slate-900/75 justify-end">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-300 absolute top-0 inset-x-0">
+            <span>09:14</span><span>5G · 89%</span>
+          </div>
+          <div class="bg-white rounded-t-[2rem] p-6 shadow-2xl">
+            <div class="w-12 h-1.5 rounded-full bg-slate-300 mx-auto mb-5"></div>
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <div class="font-mono-code text-2xl font-extrabold text-[#0F172A]">A1.402</div>
+                <div class="text-xs text-slate-500">Gedung Kuliah Utama · Lantai 4</div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">● Kosong s.d. 12.20</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-4 text-xs">
+              <div class="font-bold text-slate-700 mb-2">Kesiapan Fasilitas Terakhir:</div>
+              <div class="grid grid-cols-2 gap-2 font-semibold">
+                <div class="p-2 rounded-lg bg-emerald-50 text-emerald-800">✅ AC &amp; Remot Normal</div>
+                <div class="p-2 rounded-lg bg-emerald-50 text-emerald-800">✅ Proyektor Siap</div>
+              </div>
+            </div>
+
+            <div class="space-y-3 mb-5 text-xs">
+              <div>
+                <div class="font-bold text-slate-700 mb-1">Nama Mata Kuliah</div>
+                <div class="px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 font-semibold">Metode Penelitian Sosial</div>
+              </div>
+              <div>
+                <div class="font-bold text-slate-700 mb-1">Prodi / Offering</div>
+                <div class="px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 font-semibold">Pend. Sosiologi · Offering A</div>
+              </div>
+              <div>
+                <div class="font-bold text-slate-700 mb-1">Dosen Pengampu</div>
+                <div class="px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 font-semibold">Dr. Pratama Wijaya, M.Si.</div>
+              </div>
+            </div>
+
+            <div class="w-full py-3.5 rounded-2xl bg-[#1B365D] text-white text-center text-sm font-extrabold shadow-md mb-2">
+              Klaim Ruang untuk Kelas Pengganti ✓
+            </div>
+            <div class="text-center text-xs font-bold text-slate-400 py-2">Batal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 04: QUICK-REPORT SARPRAS -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">04 · Quick-Report &amp; Scan QR</div>
+        <div class="mobile-frame bg-[#F8FAFC]">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700">
+            <span>09:14</span><span>5G · 89%</span>
+          </div>
+          <div class="px-5 flex-1">
+            <div class="mb-4">
+              <div class="text-xl font-extrabold">Quick-Report Sarpras</div>
+              <div class="text-xs text-slate-500">Minta remot &amp; lapor alat tanpa turun tangga</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900 text-white mb-5">
+              <div class="h-28 rounded-xl border-2 border-dashed border-emerald-400/70 flex flex-col items-center justify-center mb-3 bg-slate-800/50">
+                <div class="text-xs font-mono-code font-bold text-emerald-400">✓ QR PINTU TERDETEKSI</div>
+                <div class="font-mono-code text-lg font-extrabold mt-1">A1.602 · Lantai 6</div>
+              </div>
+              <div class="w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 text-center text-xs font-extrabold">📷 Pindai Ulang QR Pintu</div>
+            </div>
+
+            <div class="text-xs font-extrabold text-slate-700 mb-2.5">Pilih Kendala Cepat:</div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-3.5 py-2.5 rounded-xl bg-[#1B365D] text-white text-xs font-bold">✓ Remot AC Hilang</span>
+              <span class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">Remot LCD Beda Merek</span>
+              <span class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">Proyektor Mati</span>
+              <span class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">Kabel HDMI Hilang</span>
+            </div>
+
+            <div class="w-full py-3.5 rounded-2xl bg-[#FF6B4A] text-white text-center text-xs font-extrabold shadow-md mb-4">
+              Kirim Laporan ke Petugas Lobi 🚀
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#ECFDF5] border border-emerald-400 text-[#065F46] text-xs">
+              <div class="font-extrabold">Tiket #FIS-104 · Diterima Lobi</div>
+              <div class="text-[11px] mt-0.5">Petugas sarpras sedang mengantar remot AC ke A1.602 (Estimasi 3 menit).</div>
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-200 bg-white grid grid-cols-4 text-center text-[10px] font-bold">
+            <div class="text-slate-400">🏠<br/>Beranda</div>
+            <div class="text-slate-400">🪑<br/>Ruang</div>
+            <div class="text-[#1B365D]">🛠️<br/>Sarpras</div>
+            <div class="text-slate-400">🗺️<br/>Peta FIS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 05: PETA & PATOKAN PINTU FIS -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">05 · Direktori &amp; Patokan Pintu FIS</div>
+        <div class="mobile-frame bg-[#F8FAFC]">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700">
+            <span>09:14</span><span>5G · 89%</span>
+          </div>
+          <div class="px-5 flex-1">
+            <div class="mb-3">
+              <div class="text-xl font-extrabold">Direktori &amp; Peta FIS</div>
+              <div class="text-xs text-slate-500">Zona Gedung Depan, Belakang, &amp; Lab</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-4">
+              <div class="py-2.5 rounded-xl bg-slate-200 text-center text-xs font-bold text-slate-700">Gedung Depan</div>
+              <div class="py-2.5 rounded-xl bg-[#1B365D] text-center text-xs font-extrabold text-white">Belakang &amp; Lab</div>
+            </div>
+
+            <!-- Lab Kartografi Card with Visual Door Landmark -->
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#1B365D] mb-3.5 shadow-sm">
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <div class="text-sm font-extrabold text-[#1B365D]">Lab Kartografi (Geografi)</div>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">Tanpa Plang</span>
+              </div>
+              <div class="text-[11px] font-bold text-blue-600 mb-2.5">Lantai 6 Sayap Timur</div>
+              <div class="h-24 rounded-xl bg-slate-200 flex items-end justify-center gap-1 p-2 relative mb-2.5">
+                <div class="w-12 h-20 bg-amber-900 rounded-t-md border-2 border-amber-950"></div>
+                <div class="w-12 h-20 bg-amber-900 rounded-t-md border-2 border-amber-950"></div>
+                <span class="absolute right-3 top-2.5 px-2 py-1 rounded bg-white text-[9px] font-bold shadow">🗺️ Papan Peta</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                <strong>Patokan Pintu:</strong> Belum ada plang nomor di pintu. Cari pintu kayu ganda cokelat di sebelah papan peta koridor timur Lt. 6.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 mb-3">
+              <div class="text-sm font-extrabold">Subag Akademik &amp; Ruang Dosen</div>
+              <div class="text-[11px] font-bold text-blue-600 mt-0.5">Gedung Belakang Lt. 1–2</div>
+              <p class="text-[11px] text-slate-600 mt-1">Bangunan terpisah di belakang gedung kelas utama, satu area dengan ruang HMD dan BEM FIS.</p>
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-200 bg-white grid grid-cols-4 text-center text-[10px] font-bold">
+            <div class="text-slate-400">🏠<br/>Beranda</div>
+            <div class="text-slate-400">🪑<br/>Ruang</div>
+            <div class="text-slate-400">🛠️<br/>Sarpras</div>
+            <div class="text-[#1B365D]">🗺️<br/>Peta FIS</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
