@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sukses Lancar Rejeki</title>
+    <title>Sukses Lancar Rejeki — Portofolio UI/UX Kelompok 7</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -24,19 +24,13 @@
         }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* Smooth Scrolling */
         html { scroll-behavior: smooth; }
-        
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
         h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
 
-        /* Animasi Transisi Halus untuk Dark/Light Mode */
-        body { transition: background-color 0.3s ease, color 0.3s ease; }
-
-        /* Animasi Scroll (Reveal Elements) */
         .reveal {
             opacity: 0;
             transform: translateY(40px);
@@ -47,21 +41,24 @@
             transform: translateY(0);
         }
         
-        /* Animasiuntuk Portfolio Hover */
         .portfolio-card { overflow: hidden; position: relative; }
         .portfolio-card img { transition: transform 0.7s ease; }
-        .portfolio-card:hover img { transform: scale(1.1); }
+        .portfolio-card:hover img { transform: scale(1.08); }
         .portfolio-overlay {
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            background: linear-gradient(to top, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.45) 60%, transparent 100%);
             transition: opacity 0.5s ease;
         }
 
-        /* Styling Button Explore */
         .btn-glow:hover {
             box-shadow: 0 0 20px rgba(255, 107, 74, 0.6);
             transform: translateY(-2px);
         }
     </style>
+    <script>
+        if (localStorage.getItem('slr-theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
 </head>
 <body class="bg-gray-50 text-gray-900 dark:bg-[#0a0a0a] dark:text-gray-100 overflow-x-hidden">
 
@@ -71,13 +68,13 @@
                 Sukses Lancar<span class="text-brandPrimary"> Rejeki.</span>
             </a>
 
-            <div class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wider">
-                <a href="#home" class="hover:text-brandPrimary transition-colors">HOME</a>
-                <a href="#about" class="hover:text-brandPrimary transition-colors">ABOUT</a>
+            <div class="flex items-center gap-6 md:gap-8 text-sm font-semibold tracking-wider">
+                <a href="#home" class="hidden md:inline hover:text-brandPrimary transition-colors">HOME</a>
+                <a href="#about" class="hidden md:inline hover:text-brandPrimary transition-colors">ABOUT</a>
                 <a href="#portfolio" class="hover:text-brandPrimary transition-colors">PORTFOLIO</a>
-                <a href="#contact" class="hover:text-brandPrimary transition-colors">CONTACT</a>
+                <a href="#contact" class="hidden md:inline hover:text-brandPrimary transition-colors">CONTACT</a>
                 
-                <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-800 hover:scale-110 transition-transform">
+                <button id="theme-toggle" aria-label="Ganti Tema" class="p-2 rounded-full bg-gray-200 dark:bg-gray-800 hover:scale-110 transition-transform">
                     <span id="theme-icon">🌙</span>
                 </button>
             </div>
@@ -91,6 +88,7 @@
         </div>
 
         <div class="relative z-10 text-center px-4 max-w-4xl mx-auto reveal">
+            <p class="text-brandPrimary font-bold tracking-[0.22em] text-xs md:text-sm uppercase mb-4">UI/UX Desain · Kelompok 7 · Universitas Negeri Malang</p>
             <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
                 Welcome To <br> <span class="italic font-light">Our Visionary</span> Page
             </h1>
@@ -112,52 +110,52 @@
 
             <div class="flex flex-col md:flex-row items-center gap-12 mb-24 reveal">
                 <div class="w-full md:w-1/2">
-                    <img src="https://i.pinimg.com/736x/79/3a/62/793a6223adce7aa707e67a0204236496.jpg" alt="Member 1" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
+                    <img src="https://i.pinimg.com/736x/79/3a/62/793a6223adce7aa707e67a0204236496.jpg" alt="Jidan Syaputra Laut" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
                 </div>
                 <div class="w-full md:w-1/2">
                     <h3 class="text-3xl font-serif mb-2">Jidan Syaputra Laut</h3>
                     <p class="text-brandPrimary text-sm font-bold mb-6">Full-stack Developer</p>
                     <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
-                        Ujung tombak di balik arsitektur digital. Memastikan setiap baris kode berjalan lancar demi mencapai kesuksesan proyek yang berkelanjutan.
+                        Ujung tombak di balik arsitektur digital. Memastikan setiap baris kode dan prototipe web interaktif berjalan lancar demi mencapai kesuksesan proyek yang berkelanjutan.
                     </p>
                 </div>
             </div>
 
             <div class="flex flex-col md:flex-row-reverse items-center gap-12 mb-24 reveal">
                 <div class="w-full md:w-1/2">
-                    <img src="https://media1.tenor.com/m/dtP9sJyyUGkAAAAd/mas-rusdi.gif" alt="Member 2" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
+                    <img src="https://media1.tenor.com/m/dtP9sJyyUGkAAAAd/mas-rusdi.gif" alt="Gilang Eka Saputra" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
                 </div>
                 <div class="w-full md:w-1/2 md:text-right">
                     <h3 class="text-3xl font-serif mb-2">Gilang Eka Saputra</h3>
                     <p class="text-brandPrimary text-sm font-bold mb-6">System Analyst</p>
                     <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
-                        Mendesain dengan empati. Mengubah konsep kompleks menjadi antarmuka yang indah dan intuitif untuk pengalaman pengguna yang maksimal.
+                        Menganalisis kebutuhan pengguna di lapangan secara sistematis. Menerjemahkan data wawancara dan survei menjadi alur sistem serta aturan logika yang tepat sasaran.
                     </p>
                 </div>
             </div>
             
             <div class="flex flex-col md:flex-row items-center gap-12 mb-24 reveal">
                 <div class="w-full md:w-1/2">
-                    <img src="https://media.suara.com/pictures/970x544/2023/02/04/45647-profil-ivan-gunawan-instagramativan-gunawan.jpg" alt="Member 3" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
+                    <img src="https://media.suara.com/pictures/970x544/2023/02/04/45647-profil-ivan-gunawan-instagramativan-gunawan.jpg" alt="Muhammad Raihan Gusta" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
                 </div>
                 <div class="w-full md:w-1/2">
                     <h3 class="text-3xl font-serif mb-2">Muhammad Raihan Gusta</h3>
                     <p class="text-brandPrimary text-sm font-bold mb-6">UI/UX Designer</p>
                     <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
-                        Penjaga alur kerja. Memastikan harmoni antara kebutuhan industri dan pendidikan tersampaikan secara tepat waktu dan sesuai anggaran.
+                        Mendesain dengan empati. Mengubah konsep kompleks menjadi antarmuka visual, design system, dan interaksi yang ramah bagi beragam profil pengguna.
                     </p>
                 </div>
             </div>
 
             <div class="flex flex-col md:flex-row-reverse items-center gap-12 reveal">
                 <div class="w-full md:w-1/2">
-                    <img src="https://media.istockphoto.com/id/2060008998/vector/default-avatar-profile-icon-grey-photo-placeholder-female-no-photo-images-for-unfilled-user.jpg?s=170667a&w=0&k=20&c=c9ZMsBo4cMYehppEe8G8QNNpc9U3kzVKK97hwSwZ6Jw=" alt="Member 3" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
+                    <img src="https://media.istockphoto.com/id/2060008998/vector/default-avatar-profile-icon-grey-photo-placeholder-female-no-photo-images-for-unfilled-user.jpg?s=170667a&w=0&k=20&c=c9ZMsBo4cMYehppEe8G8QNNpc9U3kzVKK97hwSwZ6Jw=" alt="Maria Alfrida Manek" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
                 </div>
-                <div class="w-full md:w-1/2">
+                <div class="w-full md:w-1/2 md:text-right">
                     <h3 class="text-3xl font-serif mb-2">Maria Alfrida Manek</h3>
                     <p class="text-brandPrimary text-sm font-bold mb-6">Technical Writer</p>
                     <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
-                        Penjaga alur kerja. Memastikan harmoni antara kebutuhan industri dan pendidikan tersampaikan secara tepat waktu dan sesuai anggaran.
+                        Penjaga dokumentasi riset dan alur kerja. Memastikan seluruh temuan lapangan, keputusan desain, dan laporan pengujian terdokumentasi secara rapi dan terstruktur.
                     </p>
                 </div>
             </div>
@@ -168,24 +166,51 @@
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16 reveal">
                 <p class="text-brandPrimary font-bold tracking-[0.2em] text-sm uppercase mb-2">Our Works</p>
-                <h2 class="text-4xl md:text-5xl font-serif">Karya Kami</h2>
+                <h2 class="text-4xl md:text-5xl font-serif mb-4">Karya Kami</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    Dua studi kasus lengkap perancangan UI/UX berbasis <em>Design Thinking</em> pada sektor Industri (Pertanian) dan Pendidikan (Lingkungan Kampus FIS UM).
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-auto md:h-[600px] reveal">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-auto md:h-[580px] reveal">
                 
-                <a href="#" class="portfolio-card block relative rounded-2xl group cursor-pointer h-[400px] md:h-full">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Industri" class="w-full h-full object-cover">
-                    <div class="portfolio-overlay absolute inset-0 flex flex-col justify-end p-10">
-                        <h3 class="text-white text-3xl font-serif mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Proyek Industri</h3>
-                        <p class="text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Solusi digital untuk skala enterprise, manufaktur, dan bisnis korporat yang menuntut efisiensi tinggi.</p>
+                <!-- Card 1: Industri - TaniPresisi -->
+                <a href="tanipres.html" class="portfolio-card block relative rounded-2xl group cursor-pointer h-[440px] md:h-full border border-gray-200 dark:border-gray-800 shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80" alt="TaniPresisi Proyek Industri" class="w-full h-full object-cover">
+                    <div class="portfolio-overlay absolute inset-0 flex flex-col justify-between p-8 md:p-10">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-600/90 text-white backdrop-blur-sm">Proyek Industri · Agro-Tech</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-black/50 text-gray-200 backdrop-blur-sm">18 Sept – 28 Okt 2026</span>
+                        </div>
+                        <div>
+                            <h3 class="text-white text-3xl md:text-4xl font-serif mb-3 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">TaniPresisi</h3>
+                            <p class="text-gray-200 text-sm md:text-base leading-relaxed mb-5">
+                                Asisten pertanian presisi ramah petani senior (46–60 tahun): peringatan cuaca 3 jam sebelum semprot, kalkulator takaran pupuk/pestisida, diagnosa daun sakit, dan carter pikap panen.
+                            </p>
+                            <span class="inline-flex items-center gap-2 text-brandPrimary font-bold text-sm tracking-wider uppercase group-hover:gap-3 transition-all">
+                                Baca Studi Kasus Lengkap <span>→</span>
+                            </span>
+                        </div>
                     </div>
                 </a>
 
-                <a href="#" class="portfolio-card block relative rounded-2xl group cursor-pointer h-[400px] md:h-full">
-                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="Pendidikan" class="w-full h-full object-cover">
-                    <div class="portfolio-overlay absolute inset-0 flex flex-col justify-end p-10">
-                        <h3 class="text-white text-3xl font-serif mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Proyek Pendidikan</h3>
-                        <p class="text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Sistem informasi akademik dan platform e-learning masa depan untuk mencerdaskan kehidupan bangsa.</p>
+                <!-- Card 2: Pendidikan - FISpace -->
+                <a href="fispace.html" class="portfolio-card block relative rounded-2xl group cursor-pointer h-[440px] md:h-full border border-gray-200 dark:border-gray-800 shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80" alt="FISpace Proyek Pendidikan" class="w-full h-full object-cover">
+                    <div class="portfolio-overlay absolute inset-0 flex flex-col justify-between p-8 md:p-10">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-600/90 text-white backdrop-blur-sm">Proyek Pendidikan · FIS UM</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-black/50 text-gray-200 backdrop-blur-sm">18 Nov – 10 Des 2026</span>
+                        </div>
+                        <div>
+                            <h3 class="text-white text-3xl md:text-4xl font-serif mb-3 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">FISpace</h3>
+                            <p class="text-gray-200 text-sm md:text-base leading-relaxed mb-5">
+                                Platform mobile pelacakan ruang kelas kosong <em>real-time</em> ala kursi bioskop XXI, klaim kelas pengganti, pelaporan fasilitas sarpras berbasis QR, dan direktori gedung Fakultas Ilmu Sosial UM.
+                            </p>
+                            <span class="inline-flex items-center gap-2 text-brandPrimary font-bold text-sm tracking-wider uppercase group-hover:gap-3 transition-all">
+                                Baca Studi Kasus Lengkap <span>→</span>
+                            </span>
+                        </div>
                     </div>
                 </a>
 
@@ -204,11 +229,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-bold mb-2">Nama Lengkap</label>
-                        <input type="text" class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-[#0a0a0a] border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-brandPrimary transition-colors" placeholder="Mr-Ironi">
+                        <input type="text" class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-[#0a0a0a] border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-brandPrimary transition-colors" placeholder="Nama Anda">
                     </div>
                     <div>
                         <label class="block text-sm font-bold mb-2">Email</label>
-                        <input type="email" class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-[#0a0a0a] border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-brandPrimary transition-colors" placeholder="ironi@example.com">
+                        <input type="email" class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-[#0a0a0a] border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-brandPrimary transition-colors" placeholder="email@example.com">
                     </div>
                 </div>
                 <div>
@@ -223,50 +248,35 @@
     </section>
 
     <footer class="py-8 text-center text-gray-500 dark:text-gray-600 text-sm border-t border-gray-200 dark:border-gray-900">
-        <p>&copy; 2026 Sukses Lancar Rejeki. All Rights Reserved.</p>
+        <p>&copy; 2026 Sukses Lancar Rejeki · Kelompok 7 PTI Universitas Negeri Malang. All Rights Reserved.</p>
     </footer>
 
     <script>
-        // 1. Dark/Light Mode Toggle Logic
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
         const htmlElement = document.documentElement;
 
-        let isDarkMode = true; 
+        function syncThemeIcon() {
+            const isDark = htmlElement.classList.contains('dark');
+            themeIcon.textContent = isDark ? '🌙' : '☀️';
+        }
+        syncThemeIcon();
 
         themeToggleBtn.addEventListener('click', () => {
-            isDarkMode = !isDarkMode;
-            if (isDarkMode) {
-                htmlElement.classList.add('dark');
-                themeIcon.textContent = '🌙';
-            } else {
-                htmlElement.classList.remove('dark');
-                themeIcon.textContent = '☀️';
-            }
+            htmlElement.classList.toggle('dark');
+            const isDark = htmlElement.classList.contains('dark');
+            localStorage.setItem('slr-theme', isDark ? 'dark' : 'light');
+            syncThemeIcon();
         });
 
-        // 2. Scroll Animation
         const reveals = document.querySelectorAll('.reveal');
-
-        const revealOptions = {
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
-        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+        const revealOnScroll = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                } else {
-                    entry.target.classList.add('active');
-                    // observer.unobserve(entry.target);
-                }
+                if (entry.isIntersecting) entry.target.classList.add('active');
             });
-        }, revealOptions);
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
-        reveals.forEach(reveal => {
-            revealOnScroll.observe(reveal);
-        });
+        reveals.forEach(reveal => revealOnScroll.observe(reveal));
     </script>
 </body>
 </html>

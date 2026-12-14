@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FISpace — Detail Proyek Pendidikan | Sukses Lancar Rejeki</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brandPrimary: '#FF6B4A',
+                        fisNavy: '#1B365D',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+        h1, h2, .font-serif { font-family: 'Playfair Display', serif; }
+        .section-anchor { scroll-margin-top: 132px; }
+        @media print {
+            nav, .no-print { display: none !important; }
+            body { background: #fff !important; color: #111 !important; }
+        }
+    </style>
+    <script>
+        if (localStorage.getItem('slr-theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-[#0a0a0a] dark:text-gray-100 antialiased">
+
+    <!-- Top Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-white/85 dark:bg-[#0a0a0a]/85 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-5 py-3.5 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="font-serif text-lg md:text-xl font-bold tracking-wide">
+                    Sukses Lancar<span class="text-brandPrimary"> Rejeki.</span>
+                </a>
+                <span class="hidden sm:inline text-gray-300 dark:text-gray-700">/</span>
+                <span class="hidden sm:inline text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-sky-400">Proyek Pendidikan</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tanipres.html" class="hidden md:inline text-xs font-semibold tracking-wider uppercase text-gray-600 dark:text-gray-400 hover:text-brandPrimary transition-colors">← Lihat TaniPresisi</a>
+                <a href="index.html#portfolio" class="text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg border border-gray-300 dark:border-gray-700 hover:border-brandPrimary hover:text-brandPrimary transition-colors">
+                    ← Beranda
+                </a>
+                <button id="theme-toggle" aria-label="Ganti Tema" class="p-2 rounded-full bg-gray-200 dark:bg-gray-800 hover:scale-105 transition-transform">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+        <!-- Sticky Chapter Navigation -->
+        <div class="border-t border-gray-200/70 dark:border-gray-800/80 bg-gray-50/90 dark:bg-[#111]/90 overflow-x-auto no-print">
+            <div class="max-w-6xl mx-auto px-5 py-2 flex items-center gap-2 text-xs font-semibold whitespace-nowrap">
+                <a href="#bab-1" class="px-3 py-1.5 rounded-full hover:bg-blue-600/15 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">1. Overview</a>
+                <a href="#bab-2" class="px-3 py-1.5 rounded-full hover:bg-blue-600/15 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">2. Background</a>
+                <a href="#bab-3" class="px-3 py-1.5 rounded-full hover:bg-blue-600/15 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">3. Research</a>
+                <a href="#bab-4" class="px-3 py-1.5 rounded-full hover:bg-blue-600/15 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">4. Solution</a>
+                <a href="#bab-5" class="px-3 py-1.5 rounded-full hover:bg-blue-600/15 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">5. Testing</a>
+                <a href="#future" class="px-3 py-1.5 rounded-full hover:bg-blue-600/15 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">Future Impact</a>
+                <a href="#pustaka" class="px-3 py-1.5 rounded-full hover:bg-blue-600/15 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">Pustaka</a>
+                <a href="#lampiran" class="px-3 py-1.5 rounded-full hover:bg-blue-600/15 hover:text-blue-600 dark:hover:text-sky-400 transition-colors">Lampiran</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-5 pt-36 pb-24">
+
+        <!-- HERO HEADER -->
+        <header class="mb-16">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950/60 border border-blue-300 dark:border-blue-800 text-blue-800 dark:text-sky-300 text-xs font-bold tracking-widest uppercase mb-5">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                Detail Proyek UI/UX Desain · Sektor Pendidikan (FIS UM)
+            </div>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold tracking-tight mb-5">
+                FISpace
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl leading-relaxed mb-10">
+                Aplikasi <em>mobile-first</em> bagi sivitas akademika Fakultas Ilmu Sosial (FIS) Universitas Negeri Malang untuk memantau ruang kelas kosong secara <em>real-time</em> ala kursi bioskop XXI, mengklaim kelas pengganti tanpa bentrok, melaporkan kendala sarpras berbasis QR, dan menavigasi gedung serta laboratorium FIS.
+            </p>
+
+            <!-- HERO VISUAL COVER BANNER -->
+            <div class="rounded-3xl overflow-hidden border border-blue-200 dark:border-blue-900/60 bg-gradient-to-br from-[#0F2342] via-[#1B365D] to-[#0B1120] p-8 md:p-12 text-white shadow-2xl mb-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold">
+                            Proyek UI/UX · Kelompok 7 (Sukses Lancar Rejeki) · Area Riset FIS UM
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-serif font-bold leading-snug">
+                            Cari Ruang Pengganti dalam Hitungan Detik, Lapor Sarpras Tanpa Turun Lantai.
+                        </h2>
+                        <p class="text-blue-100/90 text-sm md:text-base leading-relaxed">
+                            Dibangun dari wawancara langsung terhadap 4 mahasiswa aktif FIS (Prodi Pendidikan Sosiologi &amp; Geografi). Menghadirkan antarmuka grid ruangan <em>real-time</em> per lantai (Lt. 1–6) dalam Mode Terang &amp; Mode Gelap.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 border border-white/20">Live Room Grid (Ala XXI)</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 border border-white/20">Klaim Kelas Pengganti</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 border border-white/20">Quick-Report &amp; QR Sarpras</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 border border-white/20">Peta &amp; Patokan Pintu FIS</span>
+                        </div>
+                    </div>
+                    <!-- Mini Phone Showcase -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-[305px] rounded-[2rem] bg-[#F8FAFC] text-[#0F172A] p-4 shadow-2xl border-4 border-slate-900/70">
+                            <div class="flex justify-between items-center text-[11px] font-bold text-slate-600 mb-3 px-1">
+                                <span class="text-[#1B365D] font-extrabold">FISpace</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">● Live Lantai 4</span>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 mb-2 px-1">
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Kosong</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Reguler</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Pengganti</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mb-3">
+                                <div class="p-2.5 rounded-xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-4 text-center">
+                                    <div class="font-mono text-xs font-extrabold text-[#065F46]">A1.401</div>
+                                    <div class="text-[9px] font-bold text-emerald-700 mt-0.5">Kosong ✓</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#FEF2F2] border-2 border-red-400 border-b-4 text-center">
+                                    <div class="font-mono text-xs font-extrabold text-[#991B1B]">A1.402</div>
+                                    <div class="text-[9px] font-bold text-red-700 mt-0.5">Sosiologi</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#FFFBEB] border-2 border-amber-400 border-b-4 text-center">
+                                    <div class="font-mono text-xs font-extrabold text-[#92400E]">A1.403</div>
+                                    <div class="text-[9px] font-bold text-amber-800 mt-0.5">Pengganti</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-4 text-center">
+                                    <div class="font-mono text-xs font-extrabold text-[#065F46]">A1.404</div>
+                                    <div class="text-[9px] font-bold text-emerald-700 mt-0.5">Kosong ✓</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#FEF2F2] border-2 border-red-400 border-b-4 text-center">
+                                    <div class="font-mono text-xs font-extrabold text-[#991B1B]">A1.405</div>
+                                    <div class="text-[9px] font-bold text-red-700 mt-0.5">Sejarah</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-4 text-center">
+                                    <div class="font-mono text-xs font-extrabold text-[#065F46]">A1.406</div>
+                                    <div class="text-[9px] font-bold text-emerald-700 mt-0.5">Kosong ✓</div>
+                                </div>
+                            </div>
+                            <div class="rounded-xl bg-[#1B365D] text-white p-3 text-center text-xs font-bold shadow">
+                                Klaim Ruang A1.401 Sekarang →
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 text-center mb-10">
+                Cover proyek FISpace — Pelacakan ruang kelas kosong real-time ala bioskop XXI dan layanan sarpras Gedung FIS UM.
+            </p>
+
+            <!-- 4 KEY METRIC CARDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 shadow-sm">
+                    <div class="text-3xl font-extrabold text-blue-600 dark:text-sky-400 font-mono mb-1">4 User</div>
+                    <div class="text-sm font-bold mb-1">Wawancara Langsung FIS</div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">4 mahasiswa aktif FIS (Sosiologi &amp; Geografi) dengan transkrip penuh 2 kolom</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 shadow-sm">
+                    <div class="text-3xl font-extrabold text-brandPrimary font-mono mb-1">4 / 4</div>
+                    <div class="text-sm font-bold mb-1">Masalah Remot &amp; Ruang Tervalidasi</div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">100% narasumber mengalami kendala remot AC/proyektor &amp; kepastian ruang kosong</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 shadow-sm">
+                    <div class="text-3xl font-extrabold text-blue-600 dark:text-sky-400 font-mono mb-1">17,06 : 1</div>
+                    <div class="text-sm font-bold mb-1">Rasio Kontras Utama</div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Melampaui WCAG 2.2 AAA di Mode Terang (17,06:1) &amp; Mode Gelap (17,19:1)</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 shadow-sm">
+                    <div class="text-3xl font-extrabold text-brandPrimary font-mono mb-1">3 Alur</div>
+                    <div class="text-sm font-bold mb-1">Skenario Prototipe Interaktif</div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Klaim Ruang (&lt;45 dtk), Scan QR Sarpras (&lt;30 dtk), &amp; Rute Peta FIS</p>
+                </div>
+            </div>
+
+            <!-- METADATA BOX -->
+            <div class="p-6 md:p-8 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 shadow-sm mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Mata Kuliah &amp; Dosen Pengampu</div>
+                        <div class="font-semibold">UI/UX Desain</div>
+                        <div class="text-gray-600 dark:text-gray-400">Shofiyah Al Idrus, S.Pd., M.Pd.</div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Program Studi &amp; Area Riset</div>
+                        <div class="font-semibold">S1 Pendidikan Teknik Informatika</div>
+                        <div class="text-gray-600 dark:text-gray-400">Fakultas Ilmu Sosial (FIS), UM</div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Periode Pengerjaan</div>
+                        <div class="font-semibold">18 November – 10 Desember 2026</div>
+                        <div class="text-gray-600 dark:text-gray-400">Durasi 23 hari (Wawancara langsung FIS)</div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Kelompok 7 — Sukses Lancar Rejeki</div>
+                        <div class="font-semibold">Jidan Syaputra Laut · Gilang Eka Saputra · Muhammad Raihan Gusta · Maria Alfrida Manek</div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Tautan Prototipe</div>
+                        <div class="flex flex-wrap gap-2 mt-1">
+                            <a href="#tautan-prototipe" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1B365D] text-white text-xs font-bold hover:bg-blue-900 transition-colors">Figma Board ↗</a>
+                            <a href="#tautan-prototipe" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brandPrimary text-white text-xs font-bold hover:bg-orange-600 transition-colors">Demo Web ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 text-xs md:text-sm text-blue-900 dark:text-sky-200">
+                <strong>Cara membaca laporan ini:</strong> Studi kasus ini mengikuti alur <em>Design Thinking</em> (Empathize, Define, Ideate, Prototype, Testing). Bab 1–2 merangkum produk dan masalah nyata di Gedung FIS UM; Bab 3–5 memaparkan transkrip lapangan 4 narasumber, perancangan antarmuka <em>FISpace</em>, dan rencana pengujian kegunaan; ditutup dengan Future Impact, Pustaka, serta Lampiran tabel 2 kolom.
+            </div>
+        </header>
+
+        <!-- ==================== BAB 1 ==================== -->
+        <section id="bab-1" class="section-anchor mb-20">
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-4 mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-brandPrimary mb-1">Bab 1</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold">Project Overview</h2>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">1.1 Gambaran Umum Produk</h3>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                <strong>FISpace</strong> adalah aplikasi <em>mobile-first</em> untuk ekosistem perkuliahan di Gedung Fakultas Ilmu Sosial (FIS) Universitas Negeri Malang. Aplikasi ini dirancang untuk memangkas waktu perkuliahan yang terbuang akibat pencarian ruang kelas pengganti secara manual, bentrok pemakaian ruangan antar-prodi, kendala remot AC/proyektor di lantai atas, serta kebingungan navigasi ruang dosen, Subag Akademik, dan laboratorium tanpa plang.
+            </p>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+                Produk ini memetakan kebutuhan tiga pemangku kepentingan di lingkungan FIS: <strong>mahasiswa aktif &amp; komting</strong> sebagai pengguna utama harian (fokus prototipe tahap ini), <strong>Tendik Sarpras/Lobi</strong> sebagai penerima tiket laporan kerusakan alat dan pengawas jadwal ruangan, serta <strong>dosen pengajar</strong> yang membutuhkan kepastian kesiapan ruang sebelum jam mengajar dimulai.
+            </p>
+
+            <!-- 4 Fitur Inti -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Modul 1 · Real-Time Occupancy</div>
+                    <h4 class="text-lg font-bold mb-2">Live Room Grid (Ala Kursi Bioskop XXI)</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Tampilan grid ruangan per lantai (Lt. 1–6) dengan pembeda warna dan ikon status <em>real-time</em>: Hijau (Kosong), Merah (Kuliah Reguler), dan Kuning (Kelas Pengganti) yang menggantikan kertas jadwal pintu yang sering kedaluwarsa.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">Modul 2 · Anti-Bentrok</div>
+                    <h4 class="text-lg font-bold mb-2">Klaim Kelas Pengganti Satu Ketuk</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Komting dapat mengecek sisa jam kosong dan kondisi alat ruangan melalui <em>bottom sheet</em>, lalu mengklaim kelas pengganti agar status ruang langsung berubah menjadi Kuning di seluruh ponsel mahasiswa FIS.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-2">Modul 3 · Layanan Tanpa Turun Lantai</div>
+                    <h4 class="text-lg font-bold mb-2">Quick-Report &amp; Scan QR Sarpras</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Scan QR di pintu kelas untuk meminta antar remot AC, mengganti remot proyektor beda merek, atau melapor proyektor mati langsung ke lobi/resepsionis tanpa mahasiswa lantai 3–6 harus turun tangga atau memanjat kursi.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400 mb-2">Modul 4 · Navigasi Maba &amp; Lab</div>
+                    <h4 class="text-lg font-bold mb-2">Direktori Zona &amp; Patokan Pintu Gedung FIS</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Memisahkan secara visual <strong>Gedung Kuliah Depan</strong> dan <strong>Gedung Belakang</strong> (Ruang Dosen, Subag Akademik, HMD/BEM), lengkap dengan foto/ilustrasi patokan pintu bagi ruang tanpa nomor seperti <em>Lab Kartografi</em>.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">1.2 Perjalanan Proyek dari Empathize sampai Testing</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-12">
+                <div class="p-4 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-mono font-bold text-brandPrimary mb-1">01 · EMPATHIZE</div>
+                    <div class="font-bold text-sm mb-1.5">Wawancara Lapangan</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400">Wawancara tatap muka 4 mahasiswa aktif FIS UM, transkrip penuh &amp; tabel 2 kolom. (Bab 3)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-mono font-bold text-brandPrimary mb-1">02 · DEFINE</div>
+                    <div class="font-bold text-sm mb-1.5">Sintesis Masalah</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400">Empathy Map, Affinity Diagram 4 tema, User Persona, POV, HMW, dan RQ. (Bab 3)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-mono font-bold text-brandPrimary mb-1">03 · IDEATE</div>
+                    <div class="font-bold text-sm mb-1.5">Fitur &amp; Arsitektur</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400">Pemetaan 4 modul MVP, batasan fitur, Wireframe Low-Fi, Sitemap, &amp; User Flow. (Bab 4)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-mono font-bold text-brandPrimary mb-1">04 · PROTOTYPE</div>
+                    <div class="font-bold text-sm mb-1.5">Prototipe Interaktif</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400">Design System Light/Dark Mode, Figma Board, &amp; mockup web interaktif siap klik. (Bab 4)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <div class="text-xs font-mono font-bold text-brandPrimary mb-1">05 · TESTING</div>
+                    <div class="font-bold text-sm mb-1.5">Audit &amp; Rencana UT</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400">Audit kontras WCAG 2.2, iterasi V1→V2, &amp; skenario Usability Testing + SUS. (Bab 5)</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- 1.3 Linimasa -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">1.3 Durasi &amp; Linimasa Pengerjaan</h3>
+                    <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="p-3.5 font-bold">Rentang Waktu</th>
+                                    <th class="p-3.5 font-bold">Kegiatan Utama</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                                <tr>
+                                    <td class="p-3.5 font-mono text-xs whitespace-nowrap">18 – 22 Nov 2026</td>
+                                    <td class="p-3.5">Pemetaan ruang lingkup masalah FIS &amp; penyusunan skrip wawancara lapangan.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-mono text-xs whitespace-nowrap">23 – 28 Nov 2026</td>
+                                    <td class="p-3.5">Wawancara tatap muka 4 mahasiswa aktif FIS, transkripsi penuh, &amp; penyusunan tabel 2 kolom.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-mono text-xs whitespace-nowrap">29 Nov – 3 Des 2026</td>
+                                    <td class="p-3.5">Sintesis Empathy Map, Affinity Diagram, User Persona, POV, HMW, Sitemap, &amp; User Flow.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-mono text-xs whitespace-nowrap">4 – 8 Des 2026</td>
+                                    <td class="p-3.5">Perancangan Design System Light/Dark Mode, mockup Figma, &amp; pembangunan prototipe web interaktif.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-mono text-xs whitespace-nowrap">9 – 10 Des 2026</td>
+                                    <td class="p-3.5">Iterasi visual (V1→V2), audit aksesibilitas WCAG 2.2, &amp; finalisasi laporan portofolio Vercel.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 1.4 Peran Anggota -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">1.4 Pembagian Peran Anggota</h3>
+                    <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="p-3.5 font-bold">Anggota</th>
+                                    <th class="p-3.5 font-bold">Peran &amp; Tanggung Jawab</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                                <tr>
+                                    <td class="p-3.5 font-semibold whitespace-nowrap">Jidan Syaputra Laut</td>
+                                    <td class="p-3.5"><strong>Full-stack Developer:</strong> Mengembangkan prototipe web interaktif FISpace (Light/Dark Mode, simulasi QR &amp; klaim ruang) dan halaman Vercel.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-semibold whitespace-nowrap">Gilang Eka Saputra</td>
+                                    <td class="p-3.5"><strong>System Analyst:</strong> Melaksanakan wawancara lapangan di FIS, menyusun Sitemap, User Flow, dan pemetaan skenario pengujian.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-semibold whitespace-nowrap">Muhammad Raihan Gusta</td>
+                                    <td class="p-3.5"><strong>UI/UX Designer:</strong> Merancang sistem desain FISpace, komponen grid ala XXI, ilustrasi tampak pintu Lab Kartografi, &amp; board Figma.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-semibold whitespace-nowrap">Maria Alfrida Manek</td>
+                                    <td class="p-3.5"><strong>Technical Writer:</strong> Mengolah transkrip wawancara ke tabel 2 kolom, merumuskan Empathy Map, POV/HMW, serta dokumentasi laporan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">1.5 Tools yang Digunakan</h3>
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3.5 font-bold">Tool</th>
+                            <th class="p-3.5 font-bold">Kegunaan dalam Proyek</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                        <tr>
+                            <td class="p-3.5 font-semibold">Perekam Suara &amp; Transkripsi Audio</td>
+                            <td class="p-3.5">Merekam 4 sesi wawancara tatap muka di Gedung FIS dan menyusun transkrip verbatim penuh.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-semibold">Figma</td>
+                            <td class="p-3.5">Menyusun Design System, wireframe, layar <em>high-fidelity</em> `390×844 px`, dan alur prototipe.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-semibold">HTML, Tailwind CSS &amp; JavaScript</td>
+                            <td class="p-3.5">Membangun simulasi prototipe FISpace interaktif yang dapat diuji klik langsung di browser ponsel maupun desktop.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-semibold">GitHub &amp; Vercel</td>
+                            <td class="p-3.5">Pengelolaan repositori dan publikasi tautan portofolio serta demo interaktif.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== BAB 2 ==================== -->
+        <section id="bab-2" class="section-anchor mb-20">
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-4 mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-brandPrimary mb-1">Bab 2</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold">Background</h2>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">2.1 Masalah di Lapangan</h3>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                Aktivitas perkuliahan di Gedung Fakultas Ilmu Sosial (FIS) Universitas Negeri Malang menuntut mobilitas vertikal yang tinggi—mahasiswa rata-rata berpindah kelas 2 kali atau lebih setiap hari antar-lantai 3 hingga lantai 6. Ketika dosen melakukan perubahan jadwal mingguan (<em>reschedule</em>) atau saat fasilitas ruang kelas bermasalah di jam perkuliahan padat, mahasiswa masih bergantung pada jadwal kertas statis di pintu dan pelaporan tatap muka ke lobi lantai bawah.
+            </p>
+
+            <h3 class="text-xl font-bold mb-3">2.2 Yang Dialami Mahasiswa FIS (Temuan Langsung)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <div class="p-5 rounded-2xl bg-white dark:bg-[#141414] border-l-4 border-red-500 border-y border-r border-gray-200 dark:border-gray-800">
+                    <h4 class="font-bold text-sm mb-1.5">Jadwal Pintu Tidak Akurat &amp; Bentrok Tengah Kuliah</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Jadwal tempel di pintu hanya memuat jadwal awal semester. Saat kelas pengganti mingguan masuk (bahkan 3 minggu berturut-turut), ruangan kerap bentrok dengan kelas lain sehingga perkuliahan terpaksa dihentikan dan pindah ruangan (N1, N3, N4).</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-[#141414] border-l-4 border-amber-500 border-y border-r border-gray-200 dark:border-gray-800">
+                    <h4 class="font-bold text-sm mb-1.5">Prosedur Klaim Ruang yang Membingungkan</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Mahasiswa mengalami ketidakpastian aturan: sebagian turun melapor ke Subag Akademik dan menempel kertas manual di pintu (N1), sementara yang lain diberi tahu boleh langsung memakai ruangan kosong tanpa konfirmasi (N2).</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-[#141414] border-l-4 border-blue-500 border-y border-r border-gray-200 dark:border-gray-800">
+                    <h4 class="font-bold text-sm mb-1.5">Kendala Remot AC/Proyektor &amp; Lift Mati</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Remot AC sering tidak ada dan remot proyektor kadang beda merek sehingga susah menyala (N3). Mahasiswa lantai 3–6 terpaksa memanjat kursi untuk menekan tombol manual atau turun ke resepsionis/lobi saat lift mati (N1, N2, N4).</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-[#141414] border-l-4 border-emerald-500 border-y border-r border-gray-200 dark:border-gray-800">
+                    <h4 class="font-bold text-sm mb-1.5">Disorientasi Gedung Belakang &amp; Lab Tanpa Plang</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Ruang dosen, Subag Akademik, HMD, dan BEM terpisah di bangunan belakang sehingga menyulitkan mahasiswa baru (N1, N2, N4). Selain itu, <em>Lab Kartografi</em> di Geografi tidak memiliki plang nama maupun nomor ruang (N3).</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">2.3 Celah yang Ditemukan &amp; Rumusan Masalah Desain</h3>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-5">
+                Sistem akademik kampus (SIAKAD) hanya menampilkan jadwal reguler tetap di awal semester dan tidak mencatat pemakaian kelas pengganti harian secara <em>real-time</em>, tidak menyediakan tiket laporan cepat ke petugas lobi, serta tidak memuat peta patokan ruangan per lantai gedung FIS.
+            </p>
+            <div class="p-6 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70">
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400 mb-2">Rumusan Masalah Desain</div>
+                <p class="text-base md:text-lg font-serif italic text-gray-900 dark:text-gray-100">
+                    "Bagaimana merancang aplikasi mobile bagi mahasiswa FIS UM agar dapat mengecek dan mengklaim ruang kelas kosong secara real-time tanpa bentrok, melaporkan kendala fasilitas kelas ke lobi tanpa turun lantai, serta menemukan ruang dosen, administrasi, dan laboratorium tanpa kebingungan?"
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== BAB 3 ==================== -->
+        <section id="bab-3" class="section-anchor mb-20">
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-4 mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-brandPrimary mb-1">Bab 3</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold">Research (Empathize &amp; Define)</h2>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">3.1 Pendekatan Riset &amp; Profil Narasumber</h3>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                Riset menggunakan pendekatan kualitatif melalui <strong>wawancara tatap muka semi-terstruktur</strong> di lingkungan Gedung FIS Universitas Negeri Malang. Seluruh wawancara direkam atas izin narasumber, ditranskrip secara penuh (verbatim), dan dipetakan ke tabel 2 kolom (Percakapan Asli &amp; Asumsi UI/UX). Seluruh narasumber berstatus mahasiswa aktif (bukan alumni).
+            </p>
+
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 mb-8">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3 font-bold">Kode</th>
+                            <th class="p-3 font-bold">Nama Narasumber</th>
+                            <th class="p-3 font-bold">Program Studi</th>
+                            <th class="p-3 font-bold">Semester</th>
+                            <th class="p-3 font-bold">Zona Aktivitas Utama</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                        <tr>
+                            <td class="p-3 font-mono text-xs font-bold">N1</td>
+                            <td class="p-3 font-semibold">Francisca Tigrista (Siska)</td>
+                            <td class="p-3">Pendidikan Sosiologi</td>
+                            <td class="p-3">5</td>
+                            <td class="p-3">Lantai 3, 4, 5, dan 6 Gedung FIS (minimal 2 matkul/hari)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-mono text-xs font-bold">N2</td>
+                            <td class="p-3 font-semibold">Anike Putri Santoso</td>
+                            <td class="p-3">Pendidikan Sosiologi</td>
+                            <td class="p-3">5</td>
+                            <td class="p-3">Lantai 3, 4, dan 5 Gedung FIS (rata-rata 2x pindah/hari)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-mono text-xs font-bold">N3</td>
+                            <td class="p-3 font-semibold">Wulan (Ula)</td>
+                            <td class="p-3">Geografi</td>
+                            <td class="p-3">5</td>
+                            <td class="p-3">Lantai 6 Gedung FIS &amp; Lab Kartografi</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-mono text-xs font-bold">N4</td>
+                            <td class="p-3 font-semibold">Kak Azi</td>
+                            <td class="p-3">Pendidikan Sosiologi</td>
+                            <td class="p-3">5</td>
+                            <td class="p-3">Lantai 3, 4, hingga Lantai 6 (sering tangga saat lift mati)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">3.2 Competitive Analysis (Sistem Eksisting vs FISpace)</h3>
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 mb-10">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3.5 font-bold">Aspek</th>
+                            <th class="p-3.5 font-bold">Jadwal Kertas Pintu &amp; Papan FIS</th>
+                            <th class="p-3.5 font-bold">SIAKAD / Konfirmasi Manual Subag</th>
+                            <th class="p-3.5 font-bold">FISpace</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                        <tr>
+                            <td class="p-3.5 font-semibold">Update Kelas Pengganti Real-Time</td>
+                            <td class="p-3.5">Tidak ada (sering memicu bentrok)</td>
+                            <td class="p-3.5">Statis reguler / harus tanya langsung</td>
+                            <td class="p-3.5 text-blue-600 dark:text-sky-400 font-semibold">Ya, grid ala XXI langsung update</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-semibold">Cek Kesiapan Alat &amp; Remot</td>
+                            <td class="p-3.5">Tidak tersedia</td>
+                            <td class="p-3.5">Harus turun ke lobi/resepsionis</td>
+                            <td class="p-3.5 text-blue-600 dark:text-sky-400 font-semibold">Ya, status alat + Quick-Report QR</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-semibold">Navigasi Gedung &amp; Lab Tanpa Plang</td>
+                            <td class="p-3.5">Bertanya manual di lorong</td>
+                            <td class="p-3.5">Hanya kode ruang tanpa patokan</td>
+                            <td class="p-3.5 text-blue-600 dark:text-sky-400 font-semibold">Ya, pemisah zona + tampak pintu</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-semibold">Aksesibilitas Saat Mobilitas Tinggi</td>
+                            <td class="p-3.5">Harus keliling antar-lantai</td>
+                            <td class="p-3.5">Web desktop kurang ringkas</td>
+                            <td class="p-3.5 text-blue-600 dark:text-sky-400 font-semibold">Mobile-first (Light &amp; Dark Mode)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">3.3 Sintesis Data: Affinity Diagram &amp; Empathy Map</h3>
+            <!-- Affinity Diagram -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="p-4 rounded-2xl bg-red-50/70 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50">
+                    <div class="text-xs font-bold uppercase tracking-wider text-red-700 dark:text-red-400 mb-3">1. Ketidakakuratan Ruang</div>
+                    <ul class="space-y-2 text-xs text-gray-700 dark:text-gray-300">
+                        <li class="p-2.5 rounded-lg bg-white dark:bg-[#161616] shadow-sm">Jadwal pintu tertulis kosong tapi ternyata dipakai kelas lain di tengah kuliah (N4).</li>
+                        <li class="p-2.5 rounded-lg bg-white dark:bg-[#161616] shadow-sm">Ruangan jadwal asli masih dipakai prodi lain saat jam kuliah masuk (N3).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-3">2. Prosedur Klaim Rancu</div>
+                    <ul class="space-y-2 text-xs text-gray-700 dark:text-gray-300">
+                        <li class="p-2.5 rounded-lg bg-white dark:bg-[#161616] shadow-sm">Harus ke Subag Akademik lalu menempel kertas manual di pintu ruang pengganti (N1).</li>
+                        <li class="p-2.5 rounded-lg bg-white dark:bg-[#161616] shadow-sm">Ternyata boleh langsung pakai tanpa konfirmasi Subag, rawan bentrok (N2).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/50">
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400 mb-3">3. Sarpras &amp; Beban Lantai</div>
+                    <ul class="space-y-2 text-xs text-gray-700 dark:text-gray-300">
+                        <li class="p-2.5 rounded-lg bg-white dark:bg-[#161616] shadow-sm">Harus naik kursi menyalakan AC/proyektor manual atau turun ke resepsionis/lobi (N1, N2, N3, N4).</li>
+                        <li class="p-2.5 rounded-lg bg-white dark:bg-[#161616] shadow-sm">Lift kadang mati sehingga harus naik tangga ke lantai 6; proyektor tiba-tiba mati saat presentasi (N2, N4).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-3">4. Navigasi &amp; Ekspektasi UI</div>
+                    <ul class="space-y-2 text-xs text-gray-700 dark:text-gray-300">
+                        <li class="p-2.5 rounded-lg bg-white dark:bg-[#161616] shadow-sm">Ruang dosen &amp; Subag terpisah di belakang (N1, N2, N4); Lab Kartografi tanpa plang nomor (N3).</li>
+                        <li class="p-2.5 rounded-lg bg-white dark:bg-[#161616] shadow-sm">Ingin tampilan booking ruang seperti kursi bioskop XXI yang <em>update real-time</em> (N1, N4).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Empathy Map Table -->
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 mb-10">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3.5 font-bold w-36">Dimensi</th>
+                            <th class="p-3.5 font-bold">Temuan Lapangan Mahasiswa FIS</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                        <tr>
+                            <td class="p-3.5 font-bold text-blue-600 dark:text-sky-400">Says</td>
+                            <td class="p-3.5"><em>"Paling butuh fitur lihat ketersediaan kelas sudah di-booking atau belum seperti XXI Bioskop"</em> (N1); <em>"Update real-time kalau ruangan tiba-tiba dipakai"</em> (N4); <em>"Untuk menyalakan AC harus naik kursi dulu"</em> (N2).</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-bold text-blue-600 dark:text-sky-400">Thinks</td>
+                            <td class="p-3.5">Khawatir kelas pengganti terhenti di tengah jalan akibat bentrok; merasa bingung antara prosedur formal Subag Akademik vs langsung masuk ruang kosong; kesal waktu kuliah terpotong urusan remot.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-bold text-blue-600 dark:text-sky-400">Does</td>
+                            <td class="p-3.5">Berpindah lantai 3–6 setiap hari, mengecek papan jadwal fisik, menempel kertas manual di pintu, memanjat kursi menekan tombol AC/proyektor, atau turun ke lobi menukar remot.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-bold text-blue-600 dark:text-sky-400">Feels</td>
+                            <td class="p-3.5">Tidak enak hati kepada dosen saat ruang bentrok sehingga harus meminta maaf dan pindah kelas sebelah; lelah fisik saat lift mati; terganggu konsentrasinya saat proyektor mati di tengah presentasi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">3.4 Define: User Persona, POV, HMW &amp; Research Question</h3>
+            <!-- User Persona Card -->
+            <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 mb-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 dark:border-gray-800 pb-4 mb-4">
+                    <div>
+                        <div class="text-xs font-mono font-bold text-brandPrimary uppercase">User Persona Utama</div>
+                        <h4 class="text-xl font-serif font-bold">Nadia Pratama (20 Tahun) — Mahasiswi Semester 5 &amp; Komting Kelas FIS</h4>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-sky-300 text-xs font-bold self-start">Mobilitas Lantai 3–6 · 2–3 Matkul/Hari</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700 dark:text-gray-300">
+                    <div>
+                        <strong class="block text-emerald-600 dark:text-emerald-400 mb-1">Tujuan (Goals):</strong>
+                        Menemukan dan mengamankan ruang kelas pengganti dalam &lt; 1 menit, memastikan AC dan proyektor siap pakai sejak awal kuliah, serta cepat menemukan lokasi ruang dosen/lab.
+                    </div>
+                    <div>
+                        <strong class="block text-red-600 dark:text-red-400 mb-1">Hambatan (Frustrations):</strong>
+                        Jadwal pintu yang kedaluwarsa memicu bentrok dengan prodi lain; lelah turun dari lantai 6 ke lobi saat lift mati hanya demi remot; ruang dosen &amp; administrasi terpisah di bangunan belakang.
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <h4 class="font-bold text-base mb-3">Point of View (POV) &amp; How Might We (HMW)</h4>
+                    <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                        <strong>POV Utama:</strong> Mahasiswa aktif dan komting FIS <strong>membutuhkan</strong> peta ketersediaan ruang kelas <em>real-time</em>, pelaporan sarpras instan, dan direktori gedung yang jelas <strong>karena</strong> jadwal pintu fisik tidak sinkron dengan kelas pengganti mingguan, ketiadaan remot memaksa mereka turun lantai/naik kursi, dan pemisahan gedung belakang membingungkan.
+                    </p>
+                    <ol class="list-decimal list-inside space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
+                        <li><strong>HMW 1:</strong> Bagaimana mahasiswa dapat melihat dan mengklaim kelas kosong secara <em>real-time</em> seintuitif memilih kursi bioskop?</li>
+                        <li><strong>HMW 2:</strong> Bagaimana memangkas alur permintaan remot &amp; laporan proyektor rusak tanpa harus turun ke lobi?</li>
+                        <li><strong>HMW 3:</strong> Bagaimana membantu Maba mengenali gedung belakang dan lab tanpa plang nomor (seperti Lab Kartografi)?</li>
+                    </ol>
+                </div>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <h4 class="font-bold text-base mb-3">Research Question (RQ)</h4>
+                    <ol class="list-decimal list-inside space-y-2.5 text-sm text-gray-700 dark:text-gray-300">
+                        <li><strong>RQ1:</strong> Apakah tampilan grid ruang ala XXI dengan filter lantai (Lt. 1–6) memungkinkan komting menyelesaikan klaim kelas pengganti di bawah 45 detik?</li>
+                        <li><strong>RQ2:</strong> Seberapa cepat mahasiswa dapat mengirim laporan remot hilang atau proyektor mati melalui Scan QR pintu kelas (target &lt; 30 detik)?</li>
+                        <li><strong>RQ3:</strong> Apakah pemisahan tab Gedung Depan vs Gedung Belakang disertai patokan tampak pintu mengurangi kebingungan navigasi mahasiswa baru?</li>
+                        <li><strong>RQ4:</strong> Apakah informasi status lift dan kondisi alat per ruang mengurangi perjalanan sia-sia antar-lantai?</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/50 text-xs md:text-sm text-amber-900 dark:text-amber-200">
+                <strong>3.5 Transparansi Keterbatasan Data:</strong> Seluruh 4 responden wawancara lapangan pada putaran awal ini berstatus mahasiswa aktif semester 5 (3 Pendidikan Sosiologi dan 1 Geografi). Perspektif dari sisi <strong>Tendik Sarpras/Lobi</strong> dan <strong>Dosen Pengajar FIS</strong> telah disiapkan skrip wawancaranya (Lampiran A) untuk divalidasi pada pengujian dan pengembangan tahap berikutnya.
+            </div>
+        </section>
+
+        <!-- ==================== BAB 4 ==================== -->
+        <section id="bab-4" class="section-anchor mb-20">
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-4 mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-brandPrimary mb-1">Bab 4</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold">Solution (Ideate &amp; Prototype)</h2>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">4.1 Pemetaan Temuan Riset ke Fitur &amp; Batasan Ruang Lingkup</h3>
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 mb-8">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3.5 font-bold">Temuan Wawancara FIS</th>
+                            <th class="p-3.5 font-bold">Keputusan Desain</th>
+                            <th class="p-3.5 font-bold">Wujud pada FISpace</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                        <tr>
+                            <td class="p-3.5">Jadwal pintu tak akurat; ingin seperti booking kursi XXI (N1, N3, N4)</td>
+                            <td class="p-3.5">Grid ruangan 3 kolom per lantai dengan status warna + ikon + label teks</td>
+                            <td class="p-3.5">Tab <em>Ruang</em>: Filter Jam &amp; Lantai 1–6 + <em>Bottom Sheet</em> Klaim Instan</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5">Remot AC hilang, proyektor beda merek/mati, lift mati (N1–N4)</td>
+                            <td class="p-3.5">Pelaporan 1-ketuk berbasis QR pintu kelas langsung ke dasbor petugas lobi</td>
+                            <td class="p-3.5">Tab <em>Sarpras</em>: Scan QR + Chip Kendala Cepat + Live Tracker Petugas</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5">Ruang dosen/Subag terpisah di belakang; Lab Karto tanpa plang (N1–N4)</td>
+                            <td class="p-3.5">Pemisah tab zona gedung + kartu patokan visual tampak depan pintu</td>
+                            <td class="p-3.5">Tab <em>Peta FIS</em>: Gedung Depan vs Belakang + Visual Patokan Pintu Lab</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5">Mobilitas tinggi sambil jalan di lorong &amp; pencahayaan beragam</td>
+                            <td class="p-3.5">Navigasi bawah ramah satu ibu jari dengan dukungan Light &amp; Dark Mode</td>
+                            <td class="p-3.5">4 Tab Bottom Bar + Toggle Tema + Banner Info Status Lift di Beranda</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+                <div class="p-4 rounded-xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 text-sm">
+                    <div class="font-bold text-red-600 dark:text-red-400 mb-1">✕ Persetujuan Surat Berlapis</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400">Sesuai temuan N2, ruang kosong boleh langsung dipakai tanpa surat panjang; klaim cukup tercatat otomatis agar kelas lain tahu.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 text-sm">
+                    <div class="font-bold text-red-600 dark:text-red-400 mb-1">✕ Peta 3D Berat</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400">Render 3D memperlambat ponsel di lorong bersinyal lemah; diganti skema zona ringan &amp; foto patokan pintu nyata.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 text-sm">
+                    <div class="font-bold text-red-600 dark:text-red-400 mb-1">✕ Chat Bebas Tanpa Tiket</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400">Laporan kerusakan via chat menumpuk &amp; sulit dilacak; diganti chip masalah terstruktur dengan nomor ruang otomatis.</p>
+                </div>
+            </div>
+
+            <!-- 4.2 High-Fidelity 4 Layar Utama -->
+            <h3 class="text-xl font-bold mb-4">4.2 Mockup High-Fidelity (4 Layar Utama · 390 &times; 844 px)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+                <!-- Screen 1: Beranda -->
+                <div class="rounded-3xl bg-[#F8FAFC] text-[#0F172A] p-4 border-2 border-slate-300 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-extrabold text-[#1B365D]">FISpace</span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-[#92400E] text-[9px] font-bold">⚠️ Lift Lt.1 Perawatan</span>
+                        </div>
+                        <div class="rounded-2xl bg-[#1B365D] text-white p-3.5 mb-3">
+                            <div class="text-[10px] text-blue-200">Jumat · Jam Ke-3 (09.00)</div>
+                            <div class="text-xl font-extrabold font-mono mt-0.5">8 Ruang</div>
+                            <div class="text-[11px] text-blue-100 mb-2">Kosong di Lantai 3–6 saat ini</div>
+                            <div class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white text-[10px] font-bold text-center">Cari Ruang Kosong →</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold">
+                            <div class="p-2 rounded-xl bg-white border border-slate-200">🪑 Grid</div>
+                            <div class="p-2 rounded-xl bg-white border border-slate-200">📷 QR Alat</div>
+                            <div class="p-2 rounded-xl bg-white border border-slate-200">🗺️ Peta</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2 border-t border-slate-200 text-center text-[10px] font-bold text-[#1B365D]">01 · Beranda &amp; Info Lift</div>
+                </div>
+
+                <!-- Screen 2: Live Room Grid -->
+                <div class="rounded-3xl bg-[#F8FAFC] text-[#0F172A] p-4 border-2 border-slate-300 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-extrabold">Live Room Grid</span>
+                            <span class="text-[10px] font-mono font-bold text-[#1B365D]">Lt. 4</span>
+                        </div>
+                        <div class="flex gap-1 mb-2.5 text-[9px] font-bold">
+                            <span class="px-2 py-1 rounded-full bg-slate-200">Lt.3</span>
+                            <span class="px-2 py-1 rounded-full bg-[#1B365D] text-white">Lt.4</span>
+                            <span class="px-2 py-1 rounded-full bg-slate-200">Lt.5</span>
+                            <span class="px-2 py-1 rounded-full bg-slate-200">Lt.6</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mb-2.5">
+                            <div class="p-2 rounded-xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-4">
+                                <div class="font-mono text-xs font-extrabold text-[#065F46]">A1.402</div>
+                                <div class="text-[9px] text-[#065F46]">Kosong · AC &amp; LCD ✓</div>
+                            </div>
+                            <div class="p-2 rounded-xl bg-[#FEF2F2] border-2 border-red-400 border-b-4">
+                                <div class="font-mono text-xs font-extrabold text-[#991B1B]">A1.403</div>
+                                <div class="text-[9px] text-[#991B1B]">Terpakai · Sosiologi</div>
+                            </div>
+                            <div class="p-2 rounded-xl bg-[#FFFBEB] border-2 border-amber-400 border-b-4">
+                                <div class="font-mono text-xs font-extrabold text-[#92400E]">A1.404</div>
+                                <div class="text-[9px] text-[#92400E]">Pengganti · Geografi</div>
+                            </div>
+                            <div class="p-2 rounded-xl bg-[#ECFDF5] border-2 border-emerald-500 border-b-4">
+                                <div class="font-mono text-xs font-extrabold text-[#065F46]">A1.405</div>
+                                <div class="text-[9px] text-[#065F46]">Kosong · AC ✓</div>
+                            </div>
+                        </div>
+                        <div class="p-2 rounded-lg bg-white border border-slate-200 text-[9px] text-slate-600">
+                            Ketuk kartu hijau untuk buka <strong>Bottom Sheet Klaim</strong>.
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2 border-t border-slate-200 text-center text-[10px] font-bold text-[#1B365D]">02 · Grid Ruang Ala XXI</div>
+                </div>
+
+                <!-- Screen 3: Quick-Report Sarpras -->
+                <div class="rounded-3xl bg-[#F8FAFC] text-[#0F172A] p-4 border-2 border-slate-300 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-extrabold mb-2">Lapor &amp; Minta Sarpras</div>
+                        <div class="p-2.5 rounded-xl bg-slate-900 text-white text-center mb-2.5">
+                            <div class="text-[10px] text-emerald-400 font-mono">✓ QR Terdeteksi: A1.602 (Lt. 6)</div>
+                        </div>
+                        <div class="text-[10px] font-bold text-slate-500 mb-1.5">Pilih Kendala Cepat:</div>
+                        <div class="flex flex-wrap gap-1.5 mb-3 text-[10px] font-bold">
+                            <span class="px-2.5 py-1 rounded-lg bg-[#1B365D] text-white">✓ Remot AC Hilang</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-300">Remot LCD Beda Merek</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-300">Proyektor Mati</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#ECFDF5] border border-emerald-300 text-[10px] text-[#065F46] font-semibold">
+                            🚀 Tiket #FIS-104: Petugas lobi sedang mengantar remot ke Lt. 6.
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2 border-t border-slate-200 text-center text-[10px] font-bold text-[#1B365D]">03 · Scan QR &amp; Tiket Lobi</div>
+                </div>
+
+                <!-- Screen 4: Direktori & Peta FIS -->
+                <div class="rounded-3xl bg-[#F8FAFC] text-[#0F172A] p-4 border-2 border-slate-300 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-extrabold mb-2">Direktori &amp; Peta FIS</div>
+                        <div class="grid grid-cols-2 gap-1 mb-2.5 text-[9px] font-bold text-center">
+                            <span class="py-1.5 rounded-lg bg-slate-200">Gedung Depan</span>
+                            <span class="py-1.5 rounded-lg bg-[#1B365D] text-white">Belakang &amp; Lab</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200 mb-2">
+                            <div class="text-[11px] font-extrabold text-[#1B365D]">Lab Kartografi (Geografi)</div>
+                            <div class="text-[9px] text-amber-700 font-semibold mt-0.5">⚠️ Belum ada plang nomor pintu</div>
+                            <div class="mt-1.5 p-2 rounded-lg bg-slate-100 text-[9px] text-slate-600">
+                                <strong>Patokan:</strong> Lantai 6 sayap timur, pintu kayu cokelat ganda di sebelah ruang peta.
+                            </div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white border border-slate-200 text-[10px]">
+                            <strong>Subag Akademik &amp; Ruang Dosen:</strong> Gedung Belakang Lt. 1 (Satu area HMD/BEM).
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2 border-t border-slate-200 text-center text-[10px] font-bold text-[#1B365D]">04 · Peta Zona &amp; Patokan Pintu</div>
+                </div>
+            </div>
+
+            <!-- 4.3 Design System -->
+            <h3 class="text-xl font-bold mb-4">4.3 Design System FISpace (Light &amp; Dark Mode)</h3>
+            <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 mb-10">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+                    <div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+                        <div class="h-12 rounded-lg mb-2" style="background:#1B365D"></div>
+                        <div class="text-xs font-bold">Academic Navy</div>
+                        <div class="text-[11px] font-mono text-gray-500">#1B365D · Primer</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+                        <div class="h-12 rounded-lg mb-2" style="background:#10B981"></div>
+                        <div class="text-xs font-bold">Emerald Kosong</div>
+                        <div class="text-[11px] font-mono text-gray-500">#10B981 · Available</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+                        <div class="h-12 rounded-lg mb-2" style="background:#EF4444"></div>
+                        <div class="text-xs font-bold">Crimson Reguler</div>
+                        <div class="text-[11px] font-mono text-gray-500">#EF4444 · Terpakai</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+                        <div class="h-12 rounded-lg mb-2" style="background:#F59E0B"></div>
+                        <div class="text-xs font-bold">Amber Pengganti</div>
+                        <div class="text-[11px] font-mono text-gray-500">#F59E0B · Booked</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+                        <div class="h-12 rounded-lg mb-2 border border-gray-300" style="background:#F8FAFC"></div>
+                        <div class="text-xs font-bold">Slate Light</div>
+                        <div class="text-[11px] font-mono text-gray-500">#F8FAFC · Latar</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+                        <div class="h-12 rounded-lg mb-2" style="background:#0B1120"></div>
+                        <div class="text-xs font-bold">Deep Slate Dark</div>
+                        <div class="text-[11px] font-mono text-gray-500">#0B1120 · Gelap</div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                    <strong>Tipografi &amp; Pembeda Non-Warna:</strong> Menggunakan <em>Plus Jakarta Sans</em> untuk teks antarmuka dan <em>JetBrains Mono</em> untuk kode ruang (<code class="font-mono">A1.402</code>, <code class="font-mono">A1.602</code>). Setiap kartu status ruang selalu menampilkan kombinasi <strong>warna latar + garis tebal 3D + teks status + ikon</strong> agar tetap jelas bagi pengguna buta warna.
+                </p>
+            </div>
+
+            <!-- 4.4 Sitemap & User Flow -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <h3 class="text-lg font-bold mb-4">4.4 Sitemap FISpace</h3>
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-[#1B365D] text-white font-bold text-center">FISpace (Bottom Navigation Bar 4 Tab)</div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-2">
+                            <div class="p-3 rounded-xl bg-gray-50 dark:bg-[#1c1c1c] border border-gray-200 dark:border-gray-700">
+                                <div class="font-bold text-blue-600 dark:text-sky-400 mb-1">1. Beranda</div>
+                                <ul class="space-y-1 text-gray-600 dark:text-gray-400">
+                                    <li>• Info Kondisi Lift Gedung</li>
+                                    <li>• Counter Ruang Kosong</li>
+                                    <li>• Pelacak Klaim &amp; Tiket Aktif</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 rounded-xl bg-gray-50 dark:bg-[#1c1c1c] border border-gray-200 dark:border-gray-700">
+                                <div class="font-bold text-blue-600 dark:text-sky-400 mb-1">2. Ruang (Live Grid)</div>
+                                <ul class="space-y-1 text-gray-600 dark:text-gray-400">
+                                    <li>• Filter Hari, Jam, &amp; Lantai 1–6</li>
+                                    <li>• Grid Status Ala XXI</li>
+                                    <li>• Bottom Sheet Klaim Ruang</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 rounded-xl bg-gray-50 dark:bg-[#1c1c1c] border border-gray-200 dark:border-gray-700">
+                                <div class="font-bold text-blue-600 dark:text-sky-400 mb-1">3. Sarpras</div>
+                                <ul class="space-y-1 text-gray-600 dark:text-gray-400">
+                                    <li>• Scan QR Pintu / Pilih Ruang</li>
+                                    <li>• Chip Kendala Remot &amp; LCD</li>
+                                    <li>• Status Progres Petugas Lobi</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 rounded-xl bg-gray-50 dark:bg-[#1c1c1c] border border-gray-200 dark:border-gray-700">
+                                <div class="font-bold text-blue-600 dark:text-sky-400 mb-1">4. Peta FIS</div>
+                                <ul class="space-y-1 text-gray-600 dark:text-gray-400">
+                                    <li>• Pencarian Ruang/Dosen/Lab</li>
+                                    <li>• Zona Depan vs Belakang</li>
+                                    <li>• Kartu Patokan Tampak Pintu</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <h3 class="text-lg font-bold mb-4">4.5 User Flow Utama (Klaim Ruang &amp; Sarpras)</h3>
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900">
+                            <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">Alur 1: Klaim Kelas Pengganti</div>
+                            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                                <strong>Start</strong> → Tab <em>Ruang</em> → Pilih Lantai &amp; Sesi Jam → Ketuk Kotak Hijau (Kosong) → <em>◇ Cek kesiapan AC/Proyektor?</em> → Jika siap, isi Matkul &amp; Dosen → Tekan <strong>Klaim Ruang</strong> → Status ruang berubah <strong>Kuning (Booked)</strong> real-time di seluruh pengguna → <strong>End</strong>.
+                            </p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
+                            <div class="font-bold text-blue-700 dark:text-sky-400 mb-1">Alur 2: Quick-Report Sarpras</div>
+                            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                                <strong>Start</strong> → Tab <em>Sarpras</em> → Scan QR Pintu Kelas (kode ruang terisi otomatis) → Pilih Chip Kendala (<em>Remot AC Hilang / Proyektor Mati</em>) → Kirim Tiket → Pantau status (<em>Diterima → Petugas Menuju Lantai → Selesai</em>) → <strong>End</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.6 Tautan Prototipe -->
+            <div id="tautan-prototipe" class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 to-gray-50 dark:from-blue-950/30 dark:to-[#141414] border border-blue-200 dark:border-blue-900/60">
+                <h3 class="text-lg font-bold mb-2">4.6 Tautan Prototipe Figma &amp; Demo Web Interaktif</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                    Ganti atribut <code class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-800 text-xs">href</code> di bawah dengan tautan Figma Design Board dan link demo prototipe interaktif FISpace milik Kelompok 7.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <!-- TODO: Tempel link Figma FISpace Anda di href -->
+                    <a href="#" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-[#1B365D] hover:bg-blue-900 text-white text-sm font-bold transition-colors">
+                        Buka Figma Design Board FISpace ↗
+                    </a>
+                    <!-- TODO: Tempel link Demo Web Vercel FISpace Anda di href -->
+                    <a href="#" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-brandPrimary hover:bg-orange-600 text-white text-sm font-bold transition-colors">
+                        Buka Demo Prototipe Interaktif FISpace ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BAB 5 ==================== -->
+        <section id="bab-5" class="section-anchor mb-20">
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-4 mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-brandPrimary mb-1">Bab 5</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold">Testing &amp; Evaluasi</h2>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">5.1 Audit Teknis Kontras Warna (WCAG 2.2)</h3>
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 mb-10">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3.5 font-bold">Pasangan Elemen</th>
+                            <th class="p-3.5 font-bold">Depan / Latar</th>
+                            <th class="p-3.5 font-bold">Rasio Kontras</th>
+                            <th class="p-3.5 font-bold">Status WCAG</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                        <tr>
+                            <td class="p-3.5">Mode Terang: Teks Utama pada Latar Slate</td>
+                            <td class="p-3.5 font-mono text-xs">#0F172A / #F8FAFC</td>
+                            <td class="p-3.5 font-mono font-bold">17,06 : 1</td>
+                            <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Lolos AAA</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5">Teks Putih pada Deep Academic Navy (Tombol Utama)</td>
+                            <td class="p-3.5 font-mono text-xs">#FFFFFF / #1B365D</td>
+                            <td class="p-3.5 font-mono font-bold">12,12 : 1</td>
+                            <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Lolos AAA</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5">Teks Status Kosong pada Latar Hijau Lembut</td>
+                            <td class="p-3.5 font-mono text-xs">#065F46 / #ECFDF5</td>
+                            <td class="p-3.5 font-mono font-bold">7,29 : 1</td>
+                            <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Lolos AAA</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5">Teks Status Terpakai Reguler pada Latar Merah Lembut</td>
+                            <td class="p-3.5 font-mono text-xs">#991B1B / #FEF2F2</td>
+                            <td class="p-3.5 font-mono font-bold">7,60 : 1</td>
+                            <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Lolos AAA</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5">Teks Status Kelas Pengganti pada Latar Amber Lembut</td>
+                            <td class="p-3.5 font-mono text-xs">#92400E / #FFFBEB</td>
+                            <td class="p-3.5 font-mono font-bold">6,84 : 1</td>
+                            <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Lolos AA</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5">Mode Gelap: Teks Utama pada Latar Deep Slate</td>
+                            <td class="p-3.5 font-mono text-xs">#F1F5F9 / #0B1120</td>
+                            <td class="p-3.5 font-mono font-bold">17,19 : 1</td>
+                            <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Lolos AAA</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">5.2 Iterasi Desain Prototipe (Versi 1 &rarr; Versi 2)</h3>
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 mb-10">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3.5 font-bold">Aspek</th>
+                            <th class="p-3.5 font-bold">Versi 1 (Prototipe Awal)</th>
+                            <th class="p-3.5 font-bold">Versi 2 (Final Portofolio)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                        <tr>
+                            <td class="p-3.5 font-semibold">Grid Ruangan</td>
+                            <td class="p-3.5">Daftar teks datar dengan badge kecil.</td>
+                            <td class="p-3.5">Kartu grid taktil bergaya kursi bioskop XXI (border bawah 3D) dengan kode <em>JetBrains Mono</em>.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-semibold">Tema Tampilan</td>
+                            <td class="p-3.5">Hanya tersedia Mode Terang.</td>
+                            <td class="p-3.5">Ditambahkan <em>Live Theme Toggle</em> (Mode Terang &amp; Mode Gelap) agar nyaman di kelas proyektor redup.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-semibold">Navigasi Lab Tanpa Plang</td>
+                            <td class="p-3.5">Hanya teks deskripsi lokasi lantai.</td>
+                            <td class="p-3.5">Dilengkapi ilustrasi patokan tampak depan pintu untuk Lab Kartografi dan pemisah zona Gedung Belakang.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">5.3 Rencana Usability Testing (Target TCR &ge; 90% · SUS &ge; 75)</h3>
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-[#191919] text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3.5 font-bold">Kode</th>
+                            <th class="p-3.5 font-bold">Skenario Tugas Uji (Responden: Mahasiswa, Maba, Tendik, Dosen)</th>
+                            <th class="p-3.5 font-bold">Target Waktu &amp; Berhasil</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-[#141414]">
+                        <tr>
+                            <td class="p-3.5 font-mono font-bold">T1</td>
+                            <td class="p-3.5">"Dosen memindahkan jadwal Selasa ke Jumat jam 09.00. Cari ruang kosong di Lantai 4 yang proyektornya normal, lalu klaim untuk kelas Anda."</td>
+                            <td class="p-3.5">&lt; 45 detik · Status ruang berubah Kuning</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-mono font-bold">T2</td>
+                            <td class="p-3.5">"Anda masuk ke kelas Lantai 6, tetapi AC mati dan remot tidak ada. Kirim permintaan remot ke lobi tanpa turun tangga."</td>
+                            <td class="p-3.5">&lt; 30 detik · Tiket laporan aktif muncul</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-mono font-bold">T3</td>
+                            <td class="p-3.5">"Sebagai mahasiswa baru, temukan lokasi Subag Akademik dan patokan pintu Lab Kartografi Geografi."</td>
+                            <td class="p-3.5">&lt; 30 detik · Membuka detail patokan pintu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== FUTURE IMPACT, PUSTAKA & LAMPIRAN ==================== -->
+        <section id="future" class="section-anchor mb-20">
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-4 mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-brandPrimary mb-1">Penutup</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold">Future Impact &amp; Pengembangan Lanjutan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <h3 class="font-bold text-base mb-3">Dampak yang Diharapkan di FIS UM</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300">
+                        <li>• <strong>Menghilangkan Bentrok Kelas Pengganti:</strong> Transparansi status pemakaian ruang mencegah perkuliahan terhenti di tengah jam.</li>
+                        <li>• <strong>Efisiensi Tenaga &amp; Keselamatan Mahasiswa:</strong> Tidak ada lagi mahasiswa lantai 3–6 yang memanjat kursi menyalakan AC atau turun tangga mencari remot.</li>
+                        <li>• <strong>Orientasi Ramah Mahasiswa Baru:</strong> Mengurangi kebingungan mencari ruang dosen, Subag Akademik, dan lab tanpa nomor sejak minggu pertama kuliah.</li>
+                    </ul>
+                </div>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <h3 class="font-bold text-base mb-3">Pengembangan Tahap Berikutnya</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300">
+                        <li>• <strong>Validasi Sisi Tendik Sarpras &amp; Dosen:</strong> Mewawancarai pengelola sarpras dan dosen FIS untuk melengkapi dasbor operator lobi.</li>
+                        <li>• <strong>Sinkronisasi SIAKAD UM:</strong> Menarik jadwal perkuliahan reguler seluruh prodi FIS secara otomatis tiap awal semester.</li>
+                        <li>• <strong>Pelepasan Klaim Otomatis (Auto-Release):</strong> Fitur <em>check-in</em> QR 15 menit setelah jam dimulai agar ruangan yang batal dipakai kembali berstatus Kosong.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Daftar Pustaka -->
+            <div id="pustaka" class="section-anchor mb-14">
+                <h3 class="text-xl font-bold mb-4">Daftar Pustaka (APA 7)</h3>
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 text-sm text-gray-700 dark:text-gray-300 space-y-2.5">
+                    <p class="pl-6 -indent-6">Brooke, J. (1996). SUS: A "quick and dirty" usability scale. Dalam P. W. Jordan, B. Thomas, B. A. Weerdmeester, &amp; I. L. McClelland (Eds.), <em>Usability evaluation in industry</em> (hlm. 189–194). Taylor &amp; Francis.</p>
+                    <p class="pl-6 -indent-6">Dam, R. F., &amp; Siang, T. Y. (2021). <em>What is design thinking and why is it so popular?</em> Interaction Design Foundation.</p>
+                    <p class="pl-6 -indent-6">International Organization for Standardization. (2018). <em>Ergonomics of human-system interaction — Part 11: Usability: Definitions and concepts</em> (ISO 9241-11:2018). ISO.</p>
+                    <p class="pl-6 -indent-6">Nielsen, J. (1994). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group.</p>
+                    <p class="pl-6 -indent-6">Plattner, H. (2010). <em>An introduction to design thinking: Process guide</em>. Hasso Plattner Institute of Design at Stanford.</p>
+                    <p class="pl-6 -indent-6">W3C. (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. https://www.w3.org/TR/WCAG22/</p>
+                </div>
+            </div>
+
+            <!-- Lampiran -->
+            <div id="lampiran" class="section-anchor">
+                <h3 class="text-xl font-bold mb-4">Lampiran</h3>
+
+                <!-- Lampiran A -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 mb-6">
+                    <h4 class="font-bold text-base mb-2">Lampiran A — Cuplikan Tabel 2 Kolom Wawancara Lapangan FIS (Verbatim &amp; Asumsi UI/UX)</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Disarikan dari transkrip penuh 4 narasumber mahasiswa aktif FIS (N1 Siska, N2 Anike, N3 Wulan, N4 Azi).</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-100 dark:bg-[#1c1c1c] uppercase">
+                                <tr>
+                                    <th class="p-3 w-1/2">Percakapan Asli (Kutipan Verbatim)</th>
+                                    <th class="p-3 w-1/2">Asumsi &amp; Insight UI/UX</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+                                <tr>
+                                    <td class="p-3 align-top"><strong>N1 (Siska, Pend. Sosiologi):</strong> "Palingan fitur untuk melihat ketersediaan kelas atau kelasnya sudah di-booking atau belum, kayak macam XXI bioskop gitu sih. Waktu Maba paling bingung ruang dosen karena terpisah di belakang jadi satu sama HMD, BEM, dan Subag Akademik."</td>
+                                    <td class="p-3 align-top"><strong>Asumsi UI &amp; Navigasi:</strong> User menginginkan visualisasi ketersediaan ruang berbasis grid kursi ala XXI dengan status <em>Available/Booked</em> instan, serta peta direktori yang memisahkan Gedung Kuliah Depan dan Gedung Belakang.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 align-top"><strong>N2 (Anike, Pend. Sosiologi):</strong> "Proyektor tiba-tiba mati waktu presentasi, terus AC waktu masuk kelas belum nyala. Untuk menyalakan AC di FIS kita harus naik kursi dulu karena pakai remot susah. Kemarin ganti jadwal kami ke Subag Akademik, ternyata kalau kosong langsung saja dipakai."</td>
+                                    <td class="p-3 align-top"><strong>Asumsi Sarpras &amp; SOP:</strong> Ketiadaan remot memicu tindakan tidak aman (memanjat kursi). Praktik memakai ruang kosong tanpa pencatatan membutuhkan fitur klaim instan tanpa birokrasi berbelit namun tetap tercatat di sistem.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 align-top"><strong>N3 (Wulan, Geografi):</strong> "Di Geografi ada Lab Kartografi yang nggak ada keterangan nama kelas dan nomornya jadi butuh tanya-tanya. Di lantai 6 proyektor remotnya nggak pakem karena mereknya beda, jadi harus ke lobi atau teman-teman mencet manual."</td>
+                                    <td class="p-3 align-top"><strong>Asumsi Identitas Ruang &amp; Inventaris:</strong> Ruang lab tanpa plang membutuhkan foto patokan pintu pada direktori. Ketidakcocokan merek remot di lantai 6 membutuhkan tiket laporan cepat ke petugas lobi.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 align-top"><strong>N4 (Azi, Pend. Sosiologi):</strong> "Kita sudah 3 minggu berturut-turut pindah jadwal dari Selasa ke Jumat. Jadwal di pintu terkadang nggak akurat, tertulis kosong ternyata pertengahan kuliah dipakai kelas lain. Jadi paling butuh fitur <em>update real-time</em>-nya."</td>
+                                    <td class="p-3 align-top"><strong>Asumsi Real-Time Occupancy:</strong> Jadwal kertas statis di pintu gagal mengakomodasi kelas pengganti mingguan. Sistem wajib mengintegrasikan jadwal reguler dan klaim dadakan secara <em>real-time</em>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Lampiran B: Lembar SUS -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800">
+                    <h4 class="font-bold text-base mb-2">Lampiran B — Kuesioner System Usability Scale (SUS) untuk Uji Pengguna FISpace</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Skala 1 (Sangat Tidak Setuju) hingga 5 (Sangat Setuju). Acuan kelayakan target skor &ge; 75 (Kategori Good).</p>
+                    <ol class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-gray-700 dark:text-gray-300 list-decimal list-inside">
+                        <li>Saya rasa saya akan sering menggunakan FISpace saat berkuliah di FIS.</li>
+                        <li>Saya merasa aplikasi FISpace terlalu rumit untuk digunakan.</li>
+                        <li>Saya merasa FISpace mudah digunakan sejak pertama kali mencoba.</li>
+                        <li>Saya memerlukan bantuan orang teknis untuk dapat memakai FISpace.</li>
+                        <li>Fitur Live Room Grid, Sarpras, dan Peta FIS terintegrasi dengan baik.</li>
+                        <li>Saya merasa ada terlalu banyak ketidakkonsistenan pada antarmuka FISpace.</li>
+                        <li>Saya membayangkan mahasiswa baru FIS akan cepat belajar memakai aplikasi ini.</li>
+                        <li>Saya merasa aplikasi ini sangat merepotkan untuk digunakan.</li>
+                        <li>Saya merasa sangat percaya diri saat mengklaim ruang atau melapor sarpras di FISpace.</li>
+                        <li>Saya perlu belajar banyak hal sebelum bisa memakai FISpace.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation CTA -->
+        <div class="p-8 rounded-3xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-800 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-brandPrimary mb-1">Proyek Sebelumnya · Industri</div>
+                <h3 class="text-2xl font-serif font-bold">TaniPresisi — Sistem Pertanian Presisi &amp; Logistik Panen</h3>
+            </div>
+            <div class="flex gap-3">
+                <a href="index.html" class="px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-700 text-sm font-bold hover:border-brandPrimary transition-colors">Kembali ke Beranda</a>
+                <a href="tanipres.html" class="px-5 py-3 rounded-xl bg-brandPrimary text-white text-sm font-bold hover:bg-orange-600 transition-colors">← Buka TaniPresisi</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-8 text-center text-gray-500 dark:text-gray-600 text-sm border-t border-gray-200 dark:border-gray-900">
+        <p>&copy; 2026 Sukses Lancar Rejeki · Kelompok 7 PTI Universitas Negeri Malang.</p>
+    </footer>
+
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+        function syncThemeIcon() {
+            themeIcon.textContent = htmlElement.classList.contains('dark') ? '🌙' : '☀️';
+        }
+        syncThemeIcon();
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('slr-theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+            syncThemeIcon();
+        });
+    </script>
+</body>
+</html>
