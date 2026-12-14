@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaniPresisi — Prototipe Interaktif | Kelompok 7 UI/UX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            agro: '#009933',
+            agroDark: '#007A29',
+            agroSoft: '#ECFDF5',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      accent-color: #009933;
+    }
+    @keyframes scanLeaf {
+      0%, 100% { top: 18%; }
+      50% { top: 76%; }
+    }
+    .leaf-laser { animation: scanLeaf 2.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070E0A] text-slate-100 flex flex-col lg:flex-row items-center justify-center gap-8 p-4 md:p-8">
+
+  <!-- Left Studio Panel -->
+  <aside class="w-full max-w-md space-y-5 order-2 lg:order-1">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wider uppercase mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Interactive Prototype · Agro-Tech
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white mb-2">TaniPresisi</h1>
+      <p class="text-sm text-slate-400 leading-relaxed">
+        Prototipe interaktif asisten pertanian presisi ramah petani senior: status jendela semprot cuaca, pemindai penyakit daun AI, kalkulator dosis pupuk/pestisida, pesan truk panen dengan patungan muatan, dan pencatatan pupuk.
+      </p>
+    </div>
+
+    <!-- Studio Controls -->
+    <div class="flex flex-wrap gap-2.5">
+      <button onclick="toggleWeatherMode()" id="btn-weather" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
+        🌧️ Simulasi Cuaca: Cerah (10%)
+      </button>
+      <button onclick="resetDemo()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
+        ↺ Reset Demo
+      </button>
+      <a href="tanipres.html" class="px-4 py-2 rounded-xl bg-[#FF6B4A] hover:bg-orange-600 text-xs font-bold text-white transition">
+        ← Kembali ke Laporan
+      </a>
+    </div>
+
+    <!-- Usability Testing Checklist -->
+    <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Skenario Usability Testing</h2>
+        <span id="ut-progress" class="text-xs font-mono font-bold text-emerald-400">0/4 Selesai</span>
+      </div>
+      <div id="ut-t1" class="p-3 rounded-xl bg-slate-800/70 border border-slate-700/80 text-xs transition">
+        <div class="flex items-center justify-between font-bold text-slate-200 mb-1">
+          <span>T1 · Pindai Daun &amp; Lihat Solusi</span>
+          <span class="ut-badge text-slate-500">Belum</span>
+        </div>
+        <p class="text-slate-400">Buka <strong>Pindai Penyakit</strong> → tekan <strong>Beli Obat / Lihat Solusi</strong> untuk membuka langkah perawatan.</p>
+      </div>
+      <div id="ut-t2" class="p-3 rounded-xl bg-slate-800/70 border border-slate-700/80 text-xs transition">
+        <div class="flex items-center justify-between font-bold text-slate-200 mb-1">
+          <span>T2 · Hitung &amp; Simpan Dosis</span>
+          <span class="ut-badge text-slate-500">Belum</span>
+        </div>
+        <p class="text-slate-400">Buka <strong>Hitung Dosis</strong> → atur luas lahan/komoditas → tekan <strong>Simpan Rekomendasi</strong>.</p>
+      </div>
+      <div id="ut-t3" class="p-3 rounded-xl bg-slate-800/70 border border-slate-700/80 text-xs transition">
+        <div class="flex items-center justify-between font-bold text-slate-200 mb-1">
+          <span>T3 · Pesan Truk + Patungan Muatan</span>
+          <span class="ut-badge text-slate-500">Belum</span>
+        </div>
+        <p class="text-slate-400">Buka <strong>Pesan Truk</strong> → aktifkan toggle <strong>Patungan Muatan</strong> → tekan <strong>Pesan Truk Sekarang</strong>.</p>
+      </div>
+      <div id="ut-t4" class="p-3 rounded-xl bg-slate-800/70 border border-slate-700/80 text-xs transition">
+        <div class="flex items-center justify-between font-bold text-slate-200 mb-1">
+          <span>T4 · Catat Pemupukan Baru</span>
+          <span class="ut-badge text-slate-500">Belum</span>
+        </div>
+        <p class="text-slate-400">Buka <strong>Catat Pupuk</strong> → klik <strong>+ Tambah Catatan</strong> → simpan catatan baru.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Mobile Device Frame (390 x 844 aspect) -->
+  <section class="order-1 lg:order-2 flex justify-center">
+    <div class="w-[375px] sm:w-[390px] h-[790px] rounded-[3rem] bg-[#16191D] p-3 shadow-[0_25px_80px_rgba(0,0,0,0.75)] border-[3px] border-slate-700 relative">
+      <!-- Dynamic Island -->
+      <div class="w-28 h-6 bg-black rounded-full absolute top-5 left-1/2 -translate-x-1/2 z-30 flex items-center justify-end px-2.5">
+        <div class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700"></div>
+      </div>
+
+      <!-- App Screen Viewport -->
+      <div class="w-full h-full rounded-[2.3rem] overflow-hidden flex flex-col relative bg-[#F8FAFC] text-[#0F172A]">
+
+        <!-- Safe Top Status Bar (Extra padding so Dynamic Island never overlaps header) -->
+        <div class="pt-3.5 pb-2 px-6 flex justify-between items-center text-[11px] font-bold text-slate-800 bg-white shrink-0 z-20">
+          <span>08:15</span>
+          <div class="flex items-center gap-1.5">
+            <span>4G</span>
+            <span>🔋 92%</span>
+          </div>
+        </div>
+
+        <!-- Scrollable Screen Content -->
+        <div id="app-content" class="flex-1 overflow-y-auto no-scrollbar pb-24"></div>
+
+        <!-- Bottom Navigation Bar (3 Tabs: Beranda, Klinik, Logistik) -->
+        <nav class="absolute bottom-0 inset-x-0 border-t border-slate-200 bg-white/95 backdrop-blur px-4 py-2.5 grid grid-cols-3 gap-2 z-20">
+          <button onclick="navigate('beranda')" data-nav="beranda" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-[11px] font-bold">
+            <span class="nav-icon w-8 h-8 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+            </span>
+            <span>Beranda</span>
+          </button>
+          <button onclick="navigate('klinik')" data-nav="klinik" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-[11px] font-bold">
+            <span class="nav-icon w-8 h-8 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v6a4 4 0 008 0V3M10 13v3a4 4 0 008 0v-2m0 0a2 2 0 100-4 2 2 0 000 4z"/></svg>
+            </span>
+            <span>Klinik</span>
+          </button>
+          <button onclick="navigate('logistik')" data-nav="logistik" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-[11px] font-bold">
+            <span class="nav-icon w-8 h-8 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3V7zm11 3h4l3 3v3h-7v-6zM7.5 18a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm10 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+            </span>
+            <span>Logistik</span>
+          </button>
+        </nav>
+
+        <!-- Toast -->
+        <div id="app-toast" class="hidden absolute top-14 inset-x-4 z-50 px-4 py-3 rounded-2xl bg-[#009933] text-white text-xs font-bold shadow-xl text-center"></div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  const productRates = {
+    'Urea - contoh produk': { dosePerHa: 25, unit: 'Kg', waterPerHa: 200, label: 'Urea' },
+    'NPK Phonska - contoh produk': { dosePerHa: 30, unit: 'Kg', waterPerHa: 200, label: 'NPK Phonska' },
+    'Fungisida Organik - contoh produk': { dosePerHa: 500, unit: 'ml', waterPerHa: 200, label: 'Fungisida Organik' },
+  };
+
+  const initialLogs = [
+    { day: '14', month: 'Des', name: 'Urea', qty: 100, loc: 'Sawah Selatan', date: '2026-12-14' },
+    { day: '14', month: 'Des', name: 'NPK Phonska', qty: 50, loc: 'Sawah Utara', date: '2026-12-14' },
+  ];
+
+  let state = {
+    screen: 'beranda', // 'beranda' | 'klinik' | 'dosis' | 'logistik' | 'pupuk'
+    rainy: false,
+    showSteps: false,
+    scanning: false,
+    // Dosis state
+    areaVal: 1,
+    areaUnit: 'ha', // m2, are, ha, acre
+    crop: 'Padi',
+    product: 'Urea - contoh produk',
+    savedDoseMsg: '',
+    // Logistik state
+    harvestType: 'Padi',
+    weightTon: 2.0,
+    patungan: false,
+    truckBooked: false,
+    // Pupuk state
+    showAddForm: false,
+    logs: JSON.parse(JSON.stringify(initialLogs)),
+    // UT tracker
+    ut: { t1: false, t2: false, t3: false, t4: false }
+  };
+
+  function toHectares(val, unit) {
+    const n = parseFloat(val) || 0;
+    if (unit === 'ha') return n;
+    if (unit === 'are') return n / 100;
+    if (unit === 'm2') return n / 10000;
+    if (unit === 'acre') return n * 0.404686;
+    return n;
+  }
+
+  function fromHectares(ha, unit) {
+    if (unit === 'ha') return Number(ha.toFixed(2));
+    if (unit === 'are') return Number((ha * 100).toFixed(1));
+    if (unit === 'm2') return Math.round(ha * 10000);
+    if (unit === 'acre') return Number((ha / 0.404686).toFixed(2));
+    return ha;
+  }
+
+  function showToast(msg, isWarn = false) {
+    const t = document.getElementById('app-toast');
+    t.textContent = msg;
+    t.className = `absolute top-14 inset-x-4 z-50 px-4 py-3 rounded-2xl text-white text-xs font-bold shadow-xl text-center ${isWarn ? 'bg-red-600' : 'bg-[#009933]'}`;
+    setTimeout(() => t.classList.add('hidden'), 2600);
+  }
+
+  function markUT(k) {
+    if (!state.ut[k]) {
+      state.ut[k] = true;
+      updateUT();
+    }
+  }
+
+  function updateUT() {
+    const done = Object.values(state.ut).filter(Boolean).length;
+    document.getElementById('ut-progress').textContent = `${done}/4 Selesai`;
+    ['t1','t2','t3','t4'].forEach(k => {
+      const el = document.getElementById(`ut-${k}`);
+      const badge = el.querySelector('.ut-badge');
+      if (state.ut[k]) {
+        el.classList.add('border-emerald-500/60', 'bg-emerald-950/30');
+        badge.textContent = '✓ Selesai';
+        badge.className = 'ut-badge text-emerald-400 font-bold';
+      } else {
+        el.classList.remove('border-emerald-500/60', 'bg-emerald-950/30');
+        badge.textContent = 'Belum';
+        badge.className = 'ut-badge text-slate-500';
+      }
+    });
+  }
+
+  function toggleWeatherMode() {
+    state.rainy = !state.rainy;
+    document.getElementById('btn-weather').textContent = state.rainy
+      ? '☀️ Simulasi Cuaca: Hujan 3 Jam (85%)'
+      : '🌧️ Simulasi Cuaca: Cerah (10%)';
+    render();
+  }
+
+  function resetDemo() {
+    state = {
+      screen: 'beranda',
+      rainy: false,
+      showSteps: false,
+      scanning: false,
+      areaVal: 1,
+      areaUnit: 'ha',
+      crop: 'Padi',
+      product: 'Urea - contoh produk',
+      savedDoseMsg: '',
+      harvestType: 'Padi',
+      weightTon: 2.0,
+      patungan: false,
+      truckBooked: false,
+      showAddForm: false,
+      logs: JSON.parse(JSON.stringify(initialLogs)),
+      ut: { t1: false, t2: false, t3: false, t4: false }
+    };
+    document.getElementById('btn-weather').textContent = '🌧️ Simulasi Cuaca: Cerah (10%)';
+    updateUT();
+    render();
+    showToast('Demo TaniPresisi berhasil di-reset.');
+  }
+
+  function navigate(scr) {
+    state.screen = scr;
+    render();
+  }
+
+  function rescanLeaf() {
+    state.scanning = true;
+    state.showSteps = false;
+    render();
+    setTimeout(() => {
+      state.scanning = false;
+      render();
+      showToast('Pemindaian daun selesai: Bercak Daun (95%)');
+    }, 900);
+  }
+
+  function toggleSteps() {
+    state.showSteps = !state.showSteps;
+    if (state.showSteps) markUT('t1');
+    render();
+  }
+
+  function setAreaUnit(u) {
+    const ha = toHectares(state.areaVal, state.areaUnit);
+    state.areaUnit = u;
+    state.areaVal = fromHectares(ha, u);
+    render();
+  }
+
+  function setAreaFromInput(val) {
+    state.areaVal = Math.max(0.01, parseFloat(val) || 0.01);
+    render();
+  }
+
+  function setAreaFromSlider(haVal) {
+    const ha = parseFloat(haVal);
+    state.areaVal = fromHectares(ha, state.areaUnit);
+    render();
+  }
+
+  function saveDose() {
+    const ha = toHectares(state.areaVal, state.areaUnit);
+    const p = productRates[state.product];
+    const total = Number((ha * p.dosePerHa).toFixed(1));
+    state.savedDoseMsg = `Tersimpan: ${total} ${p.unit} ${p.label} (${state.crop}, ${ha.toFixed(2)} ha)`;
+    markUT('t2');
+    render();
+    showToast('Rekomendasi dosis disimpan untuk sesi ini!');
+  }
+
+  function adjustWeight(delta) {
+    state.weightTon = Math.min(5.0, Math.max(0.5, Number((state.weightTon + delta).toFixed(1))));
+    render();
+  }
+
+  function togglePatungan() {
+    state.patungan = !state.patungan;
+    render();
+  }
+
+  function bookTruck() {
+    state.truckBooked = true;
+    if (state.patungan) markUT('t3');
+    render();
+    showToast(state.patungan ? 'Truk dipesan (Patungan dengan Pak Budi · 200m)!' : `Truk ${state.weightTon.toFixed(1)} Ton berhasil dipesan!`);
+  }
+
+  function addPupukLog() {
+    const name = document.getElementById('inp-pupuk-name').value.trim() || 'NPK Phonska';
+    const qty = parseInt(document.getElementById('inp-pupuk-qty').value, 10) || 50;
+    const loc = document.getElementById('inp-pupuk-loc').value.trim() || 'Sawah Utara';
+    const dateVal = document.getElementById('inp-pupuk-date').value || '2026-12-14';
+    const parts = dateVal.split('-');
+    const day = parts[2] || '14';
+    state.logs.unshift({ day, month: 'Des', name, qty, loc, date: dateVal });
+    state.showAddForm = false;
+    markUT('t4');
+    render();
+    showToast(`Catatan ${name} — ${qty} Kg berhasil disimpan!`);
+  }
+
+  function render() {
+    const activeTab = (state.screen === 'dosis' || state.screen === 'klinik')
+      ? 'klinik'
+      : (state.screen === 'logistik' ? 'logistik' : 'beranda');
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      const isAct = btn.dataset.nav === activeTab;
+      btn.className = `nav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[11px] font-bold transition ${isAct ? 'text-[#009933]' : 'text-slate-400'}`;
+      const iconBox = btn.querySelector('.nav-icon');
+      iconBox.className = `nav-icon w-9 h-7 rounded-full flex items-center justify-center transition ${isAct ? 'bg-[#ECFDF5] text-[#009933]' : 'text-slate-400'}`;
+    });
+
+    const c = document.getElementById('app-content');
+
+    if (state.screen === 'beranda') {
+      c.innerHTML = `
+        <div class="px-5 pt-4 pb-6 bg-[#F8FAFC]">
+          <!-- Header -->
+          <div class="flex items-start justify-between mb-5">
+            <div>
+              <h2 class="text-[22px] font-extrabold tracking-tight text-slate-900 leading-tight">Selamat Pagi,</h2>
+              <p class="text-[15px] font-semibold text-slate-500 mt-0.5">Pak Budi</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-700">
+              <span class="text-[#009933]">📍</span> Sleman, DIY
+            </div>
+          </div>
+
+          <!-- Weather Card -->
+          <div class="rounded-3xl bg-white border border-slate-200/80 shadow-sm overflow-hidden mb-6">
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl ${state.rainy ? 'bg-blue-50 text-blue-600' : 'bg-orange-50 text-orange-500'} flex items-center justify-center text-2xl">
+                  ${state.rainy ? '🌧️' : '☀️'}
+                </div>
+                <div>
+                  <div class="text-2xl font-extrabold text-slate-900 leading-none">${state.rainy ? '26°C' : '32°C'}</div>
+                  <div class="text-xs font-medium text-slate-500 mt-1">${state.rainy ? 'Mendung · Hujan 3 Jam' : 'Cerah Berawan'}</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] font-medium text-slate-500">Peluang Hujan</div>
+                <div class="text-lg font-extrabold ${state.rainy ? 'text-red-600' : 'text-blue-600'}">${state.rainy ? '85%' : '10%'}</div>
+              </div>
+            </div>
+            <div class="px-4 py-3 ${state.rainy ? 'bg-red-50 text-red-700 border-t border-red-100' : 'bg-[#ECFDF5] text-[#008A2E] border-t border-emerald-100'} flex items-center justify-center gap-2 text-xs font-extrabold">
+              <span>${state.rainy ? '⚠️' : '✓'}</span>
+              <span>${state.rainy ? 'Tunda Menyemprot — Hujan dalam 3 Jam' : 'Aman untuk Menyemprot'}</span>
+            </div>
+          </div>
+
+          <!-- Aksi Cepat -->
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3.5">Aksi Cepat</h3>
+          <div class="grid grid-cols-2 gap-3.5">
+            <button onclick="navigate('klinik')" class="p-5 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:border-blue-300 active:scale-[0.98] transition flex flex-col items-center text-center gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">📷</div>
+              <span class="text-xs font-extrabold text-slate-800">Pindai Penyakit</span>
+            </button>
+            <button onclick="navigate('dosis')" class="p-5 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:border-purple-300 active:scale-[0.98] transition flex flex-col items-center text-center gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl">🧪</div>
+              <span class="text-xs font-extrabold text-slate-800">Hitung Dosis</span>
+            </button>
+            <button onclick="navigate('logistik')" class="p-5 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:border-amber-300 active:scale-[0.98] transition flex flex-col items-center text-center gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl">🚚</div>
+              <span class="text-xs font-extrabold text-slate-800">Pesan Truk</span>
+            </button>
+            <button onclick="navigate('pupuk')" class="p-5 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:border-emerald-300 active:scale-[0.98] transition flex flex-col items-center text-center gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-[#009933] flex items-center justify-center text-2xl">💧</div>
+              <span class="text-xs font-extrabold text-slate-800">Catat Pupuk</span>
+            </button>
+          </div>
+        </div>
+      `;
+    } else if (state.screen === 'klinik') {
+      c.innerHTML = `
+        <div class="bg-[#F8FAFC]">
+          <!-- Leaf Scanner Viewport -->
+          <div class="relative h-56 bg-gradient-to-br from-[#3D2E0A] via-[#6B5416] to-[#2B1F06] overflow-hidden">
+            <!-- Organic Leaf Vein Texture -->
+            <div class="absolute inset-0 opacity-35" style="background-image: radial-gradient(circle at 48% 52%, #EAB308 0%, transparent 45%), repeating-linear-gradient(35deg, rgba(0,0,0,0.35) 0 2px, transparent 2px 18px), repeating-linear-gradient(-55deg, rgba(250,204,21,0.2) 0 1px, transparent 1px 14px);"></div>
+            <div class="relative z-10 p-3.5 flex justify-between items-start">
+              <span class="px-3 py-1 rounded-full bg-white/95 text-slate-800 text-[11px] font-bold shadow">📷 Pemindai Daun</span>
+              <span class="px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold">Demo AI</span>
+            </div>
+            <!-- Bounding Box -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-28 h-24 rounded-xl border-2 border-emerald-400 relative bg-emerald-400/10">
+                <span class="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[9px] font-extrabold">
+                  ${state.scanning ? 'Memindai...' : 'Area bercak terdeteksi'}
+                </span>
+                <div class="leaf-laser absolute inset-x-1 h-0.5 bg-emerald-300 shadow-[0_0_8px_#4ade80]"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-3 inset-x-3.5 flex justify-between items-center z-10">
+              <span class="text-[11px] font-bold text-white drop-shadow">${state.scanning ? 'Menganalisis daun...' : 'Pemindaian selesai'}</span>
+              <button onclick="rescanLeaf()" class="px-3 py-1.5 rounded-full bg-white text-slate-900 text-[11px] font-bold shadow active:scale-95 transition">📷 Pindai ulang</button>
+            </div>
+          </div>
+
+          <!-- Scan Result Card -->
+          <div class="p-4">
+            <div class="rounded-3xl bg-white border border-slate-200 p-4 shadow-sm space-y-4">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#009933] flex items-center gap-1 mb-1">
+                  <span>✓</span> HASIL PEMINDAIAN
+                </div>
+                <div class="text-[11px] text-slate-500">Penyakit:</div>
+                <div class="text-lg font-extrabold text-slate-900">Bercak Daun <span class="font-medium text-slate-500">(Cercospora)</span></div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-[#ECFDF5] border border-emerald-100">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                  <span class="text-slate-700">Tingkat keyakinan AI</span>
+                  <span class="text-[#009933] font-extrabold">95%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-emerald-200/70 overflow-hidden">
+                  <div class="h-full rounded-full bg-[#009933]" style="width:95%"></div>
+                </div>
+              </div>
+
+              <div class="flex gap-3 items-start">
+                <div class="w-9 h-9 rounded-full bg-emerald-50 text-[#009933] flex items-center justify-center shrink-0 text-sm">💧</div>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">Rekomendasi perawatan</div>
+                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Pertimbangkan fungisida organik yang terdaftar untuk tanaman Anda. Ikuti dosis dan petunjuk pada label produk.</p>
+                </div>
+              </div>
+
+              <button onclick="toggleSteps()" class="w-full py-3.5 rounded-2xl bg-[#009933] hover:bg-[#007A29] text-white text-xs font-extrabold shadow-md transition">
+                Beli Obat / Lihat Solusi ${state.showSteps ? '⌄' : '>'}
+              </button>
+
+              ${state.showSteps ? `
+                <div class="p-4 rounded-2xl bg-[#F0FDF4] border border-emerald-200 text-xs space-y-2">
+                  <div class="font-extrabold text-[#14532D]">Langkah perawatan</div>
+                  <ol class="list-decimal list-inside space-y-1.5 text-slate-700 leading-relaxed">
+                    <li>Pisahkan daun yang bergejala dan bersihkan alat setelah digunakan.</li>
+                    <li>Kurangi kelembapan daun dan perbaiki sirkulasi udara.</li>
+                    <li>Konsultasikan produk organik yang sesuai dengan penyuluh atau toko pertanian setempat.</li>
+                  </ol>
+                  <div class="text-[11px] font-semibold text-[#009933] pt-1">Pembelian belum tersedia dalam prototipe ini.</div>
+                </div>
+              ` : ''}
+
+              <p class="text-[10px] text-slate-400 leading-relaxed">
+                Simulasi hasil AI, bukan diagnosis nyata. Konfirmasikan penyakit dan penanganan dengan penyuluh pertanian.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (state.screen === 'dosis') {
+      const ha = toHectares(state.areaVal, state.areaUnit);
+      const sqm = Math.round(ha * 10000).toLocaleString('id-ID');
+      const prod = productRates[state.product];
+      const totalDose = Number((ha * prod.dosePerHa).toFixed(1));
+      const totalWater = Math.round(ha * prod.waterPerHa);
+      const sliderHa = Math.min(10, Math.max(0.01, ha));
+
+      c.innerHTML = `
+        <div class="bg-[#F8FAFC]">
+          <div class="px-4 py-3 bg-white border-b border-slate-200 flex items-center gap-3 sticky top-0 z-10">
+            <button onclick="navigate('beranda')" class="w-9 h-9 rounded-xl bg-emerald-50 text-[#009933] font-bold flex items-center justify-center">←</button>
+            <h2 class="text-base font-extrabold text-slate-900">Hitung Dosis</h2>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <div class="rounded-3xl bg-white border border-slate-200 p-4 shadow-sm space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">🧪</div>
+                <div>
+                  <div class="text-sm font-extrabold text-slate-900">Kalkulator Dosis</div>
+                  <div class="text-[11px] text-slate-500">Pupuk &amp; pestisida, sesuai luas lahan</div>
+                </div>
+              </div>
+
+              <!-- Luas Lahan -->
+              <div>
+                <div class="flex justify-between items-end mb-1.5">
+                  <label class="text-xs font-bold text-slate-700">Luas Lahan</label>
+                  <div class="text-right leading-tight">
+                    <div class="text-[11px] font-extrabold text-[#009933]">${ha.toFixed(2)} ha</div>
+                    <div class="text-[10px] text-slate-400">${sqm} m²</div>
+                  </div>
+                </div>
+                <div class="flex items-center px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 mb-2.5">
+                  <input type="number" step="0.1" value="${state.areaVal}" onchange="setAreaFromInput(this.value)" class="w-full bg-transparent text-base font-extrabold text-slate-900 focus:outline-none" />
+                  <span class="text-xs font-extrabold text-[#009933] ml-2">${state.areaUnit === 'm2' ? 'm²' : state.areaUnit}</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 mb-3">
+                  ${[['m2','m²'],['are','are'],['ha','ha'],['acre','acre']].map(([u,lbl]) => `
+                    <button onclick="setAreaUnit('${u}')" class="py-2 rounded-xl text-xs font-bold border transition ${
+                      state.areaUnit === u ? 'border-[#009933] bg-[#ECFDF5] text-[#009933]' : 'border-slate-200 bg-white text-slate-600'
+                    }">${lbl}</button>
+                  `).join('')}
+                </div>
+                <input type="range" min="0.01" max="10" step="0.05" value="${sliderHa}" oninput="setAreaFromSlider(this.value)" class="w-full" />
+                <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+                  <span>0,01 ha</span><span>Maks. slider 10 ha</span>
+                </div>
+              </div>
+
+              <!-- Jenis Tanaman -->
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1.5">Jenis Tanaman</label>
+                <div class="grid grid-cols-2 gap-2">
+                  ${['Padi','Jagung'].map(cr => `
+                    <button onclick="state.crop='${cr}';render()" class="py-2.5 rounded-xl text-xs font-extrabold border transition ${
+                      state.crop === cr ? 'border-purple-600 bg-purple-50 text-purple-700' : 'border-slate-200 bg-white text-slate-600'
+                    }">${cr}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Merk Pupuk -->
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1.5">Merk Pupuk/Pestisida</label>
+                <select onchange="state.product=this.value;render()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800">
+                  ${Object.keys(productRates).map(k => `<option value="${k}" ${state.product===k?'selected':''}>${k}</option>`).join('')}
+                </select>
+                <div class="text-[10px] text-slate-400 mt-1">Pilihan produk dan dosis adalah data contoh.</div>
+              </div>
+
+              <!-- Result Box -->
+              <div class="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-200 space-y-2.5">
+                <div class="text-[11px] font-extrabold text-[#008A2E]">✓ Rekomendasi Dosis</div>
+                <div>
+                  <div class="text-2xl font-extrabold text-[#064E3B] font-mono">${prod.dosePerHa} ${prod.unit} ${prod.label}</div>
+                  <div class="text-[11px] text-emerald-800">/ Hektar · ${state.crop}</div>
+                </div>
+                <div class="border-t border-emerald-200 pt-2.5 flex justify-between items-center text-xs">
+                  <span class="text-slate-700 font-semibold">Total kebutuhan</span>
+                  <span class="font-extrabold text-[#064E3B] font-mono">${totalDose} ${prod.unit}</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-emerald-100 flex items-center gap-2 text-xs font-extrabold text-purple-700">
+                  <span>💧</span> Volume Air: ${totalWater.toLocaleString('id-ID')} Liter
+                </div>
+                <div class="text-[10px] text-emerald-800">Total untuk ${ha.toFixed(2)} hektar lahan Anda.</div>
+              </div>
+
+              <button onclick="saveDose()" class="w-full py-3.5 rounded-2xl bg-[#009933] hover:bg-[#007A29] text-white text-xs font-extrabold shadow-md">
+                ✓ Simpan Rekomendasi
+              </button>
+              ${state.savedDoseMsg ? `<div class="text-center text-[11px] font-bold text-[#009933]">${state.savedDoseMsg}</div>` : `<div class="text-center text-[10px] text-slate-400">Simpan sementara untuk sesi prototipe ini.</div>`}
+
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[10px] text-amber-900 leading-relaxed">
+                <strong>⚠️ Simulasi, bukan panduan aplikasi:</strong> Angka dosis dan volume air hanya ilustrasi desain. Dosis nyata bergantung pada tanaman, kondisi tanah, dan label produk. Konfirmasikan dengan penyuluh.
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (state.screen === 'logistik') {
+      c.innerHTML = `
+        <div class="bg-[#F8FAFC]">
+          <div class="px-4 py-3 bg-white border-b border-slate-200 flex items-center gap-3 sticky top-0 z-10">
+            <button onclick="navigate('beranda')" class="w-9 h-9 rounded-xl bg-emerald-50 text-[#009933] font-bold flex items-center justify-center">←</button>
+            <h2 class="text-base font-extrabold text-slate-900">Pesan Truk</h2>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">Pesan Truk Panen</h3>
+
+            <div class="rounded-3xl bg-white border border-slate-200 p-4 shadow-sm space-y-5">
+              <!-- Jenis Panen -->
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-2">Jenis Panen</label>
+                <div class="grid grid-cols-3 gap-2">
+                  ${['Padi','Jagung','Lainnya'].map(h => `
+                    <button onclick="state.harvestType='${h}';render()" class="py-2.5 rounded-xl text-xs font-extrabold border transition ${
+                      state.harvestType === h ? 'border-[#009933] bg-[#ECFDF5] text-[#009933]' : 'border-slate-200 bg-white text-slate-600'
+                    }">${h}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Estimasi Berat -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label class="text-xs font-bold text-slate-700">Estimasi Berat</label>
+                  <span class="text-sm font-extrabold text-[#009933] font-mono">${state.weightTon.toFixed(1)} Ton</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button onclick="adjustWeight(-0.5)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 shrink-0">-</button>
+                  <input type="range" min="0.5" max="5.0" step="0.5" value="${state.weightTon}" oninput="state.weightTon=parseFloat(this.value);render()" class="w-full" />
+                  <button onclick="adjustWeight(0.5)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 shrink-0">+</button>
+                </div>
+                <div class="text-center text-[10px] text-slate-400 mt-1">0,5–5 ton · Kelipatan 0,5 ton</div>
+              </div>
+
+              <!-- Patungan Muatan -->
+              <div class="pt-3 border-t border-slate-100 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <span class="text-blue-600">👥</span> Patungan Muatan
+                    </div>
+                    <div class="text-[11px] text-slate-500">Berbagi biaya truk dengan petani sekitar</div>
+                  </div>
+                  <button onclick="togglePatungan()" class="w-12 h-7 rounded-full p-1 transition ${state.patungan ? 'bg-[#009933]' : 'bg-slate-300'} flex items-center">
+                    <span class="w-5 h-5 rounded-full bg-white shadow transition transform ${state.patungan ? 'translate-x-5' : 'translate-x-0'}"></span>
+                  </button>
+                </div>
+
+                ${state.patungan ? `
+                  <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0">✓</div>
+                    <div>
+                      <div class="text-xs font-extrabold text-blue-950">Simulasi cocok: Pak Budi</div>
+                      <div class="text-[11px] text-blue-700 font-medium">Jarak 200m · Kapasitas sisa pas</div>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <button onclick="bookTruck()" class="w-full py-4 rounded-2xl bg-[#009933] hover:bg-[#007A29] text-white text-sm font-extrabold shadow-lg transition">
+              Pesan Truk Sekarang >
+            </button>
+
+            ${state.truckBooked ? `
+              <div class="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-300 text-xs text-[#065F46]">
+                <div class="font-extrabold mb-1">✓ Pesanan Truk Terkonfirmasi</div>
+                <div>Komoditas: <strong>${state.harvestType} (${state.weightTon.toFixed(1)} Ton)</strong>${state.patungan ? ' · Mode Patungan Muatan (Pak Budi)' : ''}</div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    } else if (state.screen === 'pupuk') {
+      const totalKg = state.logs.reduce((s, l) => s + l.qty, 0);
+      c.innerHTML = `
+        <div class="bg-[#F8FAFC]">
+          <div class="px-4 py-3 bg-white border-b border-slate-200 flex items-center gap-3 sticky top-0 z-10">
+            <button onclick="navigate('beranda')" class="w-9 h-9 rounded-xl bg-emerald-50 text-[#009933] font-bold flex items-center justify-center">←</button>
+            <h2 class="text-base font-extrabold text-slate-900">Catat Pupuk</h2>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <div class="p-4 rounded-3xl bg-[#ECFDF5] border border-emerald-200">
+              <div class="text-xs font-bold text-[#008A2E] flex items-center gap-1.5 mb-1">💧 Total Pupuk Bulan Ini</div>
+              <div class="text-3xl font-extrabold text-[#064E3B] font-mono">${totalKg} <span class="text-base">Kg</span></div>
+              <div class="text-[11px] text-emerald-800 mt-0.5">Catatan pemupukan · Desember 2026</div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900">Riwayat Pemupukan</h3>
+              <button onclick="state.showAddForm=!state.showAddForm;render()" class="px-3.5 py-2 rounded-xl bg-[#009933] text-white text-xs font-extrabold shadow-sm">
+                ${state.showAddForm ? 'Tutup Form' : '+ Tambah Catatan'}
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400 -mt-2">Data contoh. Catatan baru hanya tersimpan selama aplikasi terbuka.</p>
+
+            ${state.showAddForm ? `
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
+                <div class="font-extrabold text-slate-900">Catatan Pemupukan Baru</div>
+                <div>
+                  <label class="font-bold text-slate-600 block mb-1">Tanggal</label>
+                  <input id="inp-pupuk-date" type="date" value="2026-12-14" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold" />
+                </div>
+                <div>
+                  <label class="font-bold text-slate-600 block mb-1">Jenis / Merk Pupuk</label>
+                  <input id="inp-pupuk-name" type="text" placeholder="Contoh: NPK Phonska" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="font-bold text-slate-600 block mb-1">Jumlah (Kg)</label>
+                    <input id="inp-pupuk-qty" type="number" value="50" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold" />
+                  </div>
+                  <div>
+                    <label class="font-bold text-slate-600 block mb-1">Lokasi Lahan</label>
+                    <input id="inp-pupuk-loc" type="text" placeholder="Sawah Utara" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button onclick="state.showAddForm=false;render()" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold">Batal</button>
+                  <button onclick="addPupukLog()" class="py-2.5 rounded-xl bg-[#009933] text-white font-extrabold">Simpan Catatan</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="space-y-2.5">
+              ${state.logs.map(l => `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-[#ECFDF5] text-[#008A2E] flex flex-col items-center justify-center shrink-0">
+                    <span class="text-sm font-extrabold leading-none">${l.day}</span>
+                    <span class="text-[10px] font-bold mt-0.5">${l.month}</span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-900">${l.name} — ${l.qty} Kg</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">📍 ${l.loc}</div>
+                    <div class="text-[10px] text-slate-400 font-mono">${l.date}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>

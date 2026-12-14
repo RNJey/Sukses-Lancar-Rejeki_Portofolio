@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaniPresisi — Figma Design Board (Siap Import html.to.design)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #EDF2EE;
+      color: #0F172A;
+    }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      flex-shrink: 0;
+      border-radius: 36px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+      background-color: #F8FAFC;
+    }
+  </style>
+</head>
+<body class="p-12 min-w-[2160px]">
+
+  <!-- CANVAS HEADER -->
+  <header class="mb-10 flex items-end justify-between border-b-2 border-emerald-900/15 pb-6">
+    <div>
+      <div class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#008A2E] mb-2">UI/UX DESIGN BOARD · KELOMPOK 7 (SUKSES LANCAR REJEKI)</div>
+      <h1 class="text-5xl font-extrabold tracking-tight text-[#0F172A]">TANIPRESISI</h1>
+      <p class="text-base text-slate-600 mt-1">Asisten Pertanian Presisi Ramah Petani Senior: Cuaca Semprot, Pemindai Daun AI, Kalkulator Dosis, Pesan Truk Patungan, &amp; Catat Pupuk</p>
+    </div>
+    <div class="text-right text-xs text-slate-500 font-medium">
+      <div class="font-bold text-slate-700">Viewport Standar: 390 &times; 844 px (Mobile-First)</div>
+      <div>Design System · 1 Varian Peringatan Hujan · 5 Layar Utama</div>
+    </div>
+  </header>
+
+  <!-- ==================== ROW 1: DESIGN SYSTEM + RAIN WARNING VARIANT ==================== -->
+  <section class="mb-14">
+    <div class="text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-4">Bagian 1 — Sistem Desain (Design System) &amp; Varian Peringatan Hujan</div>
+    <div class="flex items-start gap-10">
+
+      <!-- DESIGN SYSTEM BOARD -->
+      <div class="w-[1520px] rounded-3xl bg-white p-10 border border-slate-300 shadow-lg">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-5 mb-7">
+          <div>
+            <h2 class="text-2xl font-extrabold text-[#008A2E]">Sistem Desain TaniPresisi</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Antarmuka bersih berkontras tinggi bagi petani usia 46–60 tahun: kartu putih lapang, ikon berkode warna per modul, dan target sentuh &ge; 48 px.</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#ECFDF5] text-[#008A2E] border border-emerald-200 text-xs font-bold">Senior-Friendly Agro-Tech · Target &ge; 48 px</span>
+        </div>
+
+        <!-- 1. WARNA -->
+        <div class="mb-8">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">1. Palet Warna Semantik &amp; Aksen Modul</div>
+          <div class="grid grid-cols-6 gap-4">
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#009933"></div>
+              <div class="text-sm font-bold">Agro Green</div>
+              <div class="text-xs font-mono-code text-slate-500">#009933 · Primer</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5 border border-emerald-200" style="background:#ECFDF5"></div>
+              <div class="text-sm font-bold">Emerald Soft</div>
+              <div class="text-xs font-mono-code text-slate-500">#ECFDF5 · Aman/Pupuk</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#2563EB"></div>
+              <div class="text-sm font-bold">Sky Klinik</div>
+              <div class="text-xs font-mono-code text-slate-500">#2563EB · Pindai/Hujan</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#9333EA"></div>
+              <div class="text-sm font-bold">Violet Dosis</div>
+              <div class="text-xs font-mono-code text-slate-500">#9333EA · Kalkulator</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#D97706"></div>
+              <div class="text-sm font-bold">Amber Logistik</div>
+              <div class="text-xs font-mono-code text-slate-500">#D97706 · Truk/Cuaca</div>
+            </div>
+            <div class="p-3 rounded-2xl border border-slate-200">
+              <div class="h-16 rounded-xl mb-2.5" style="background:#DC2626"></div>
+              <div class="text-sm font-bold">Alert Red</div>
+              <div class="text-xs font-mono-code text-slate-500">#DC2626 · Tunda Semprot</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. STATUS SEMPROT & PATUNGAN -->
+        <div class="mb-8">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">2. Kartu Status &amp; Umpan Balik Lapangan</div>
+          <div class="grid grid-cols-3 gap-5">
+            <div class="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-200 text-[#008A2E]">
+              <div class="text-sm font-extrabold mb-1">✓ Aman untuk Menyemprot</div>
+              <div class="text-xs text-emerald-800">Peluang hujan rendah (10%) · Jendela penyemprotan ideal.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700">
+              <div class="text-sm font-extrabold mb-1">⚠️ Tunda Menyemprot</div>
+              <div class="text-xs text-red-800">Peluang hujan 85% dalam 3 jam · Cegah obat/pupuk luntur.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900">
+              <div class="text-sm font-extrabold mb-1">✓ Simulasi cocok: Pak Budi</div>
+              <div class="text-xs text-blue-700">Jarak 200m · Kapasitas sisa pas (Patungan Muatan ON).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. TIPOGRAFI & KOMPONEN -->
+        <div class="grid grid-cols-2 gap-8">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">3. Tipografi &amp; Skala Keterbacaan</div>
+            <div class="space-y-2.5">
+              <div>
+                <div class="text-2xl font-extrabold text-slate-900">Selamat Pagi, Pak Budi · 22px ExtraBold</div>
+                <div class="text-xs text-slate-500">Plus Jakarta Sans · Judul layar &amp; nama fitur utama</div>
+              </div>
+              <div>
+                <div class="font-mono-code text-xl font-extrabold text-[#064E3B]">32°C · 25 Kg Urea · 150 Kg · 2.0 Ton</div>
+                <div class="text-xs text-slate-500">JetBrains Mono &amp; Bold · Angka dosis, suhu, berat, &amp; stok pupuk</div>
+              </div>
+              <div class="text-sm font-medium text-slate-700">Teks isi 14–16px dengan jarak baris lapang agar mudah dibaca petani senior di bawah sinar matahari sawah.</div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">4. Tombol, Chip Pilihan &amp; Toggle</div>
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <div class="px-5 py-3 rounded-xl bg-[#009933] text-white text-xs font-extrabold">Pesan Truk Sekarang &gt;</div>
+              <div class="px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold">Batal</div>
+              <div class="px-3.5 py-2 rounded-full bg-white border border-slate-200 text-xs font-semibold">📍 Sleman, DIY</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-4 py-2 rounded-xl border-2 border-[#009933] bg-[#ECFDF5] text-[#009933] text-xs font-extrabold">ha (Aktif)</span>
+              <span class="px-4 py-2 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-700 text-xs font-extrabold">Padi (Aktif)</span>
+              <span class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold">Jagung</span>
+              <div class="w-11 h-6 rounded-full bg-[#009933] p-0.5 flex justify-end items-center"><div class="w-5 h-5 rounded-full bg-white shadow"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT FRAME: BERANDA PERINGATAN HUJAN (390x844) -->
+      <div>
+        <div class="text-xs font-bold text-slate-600 mb-2">Varian Beranda · Peringatan Hujan 3 Jam (390 &times; 844)</div>
+        <div class="mobile-frame">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700 bg-white">
+            <span>08:15</span><span>4G · 92%</span>
+          </div>
+          <div class="px-5 pt-4 flex-1">
+            <div class="flex items-start justify-between mb-5">
+              <div>
+                <div class="text-[22px] font-extrabold text-slate-900 leading-tight">Selamat Pagi,</div>
+                <div class="text-[15px] font-semibold text-slate-500 mt-0.5">Pak Budi</div>
+              </div>
+              <div class="px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-700">📍 Sleman, DIY</div>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-red-200 shadow-sm overflow-hidden mb-6">
+              <div class="p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">🌧️</div>
+                  <div>
+                    <div class="text-2xl font-extrabold text-slate-900 leading-none">26°C</div>
+                    <div class="text-xs font-medium text-slate-500 mt-1">Mendung · Hujan 3 Jam</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[11px] font-medium text-slate-500">Peluang Hujan</div>
+                  <div class="text-lg font-extrabold text-red-600">85%</div>
+                </div>
+              </div>
+              <div class="px-4 py-3 bg-red-50 text-red-700 border-t border-red-100 flex items-center justify-center gap-2 text-xs font-extrabold">
+                ⚠️ Tunda Menyemprot — Hujan dalam 3 Jam
+              </div>
+            </div>
+
+            <div class="text-sm font-extrabold text-slate-900 mb-3.5">Aksi Cepat</div>
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">📷</div>
+                <span class="text-xs font-extrabold">Pindai Penyakit</span>
+              </div>
+              <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl">🧪</div>
+                <span class="text-xs font-extrabold">Hitung Dosis</span>
+              </div>
+              <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl">🚚</div>
+                <span class="text-xs font-extrabold">Pesan Truk</span>
+              </div>
+              <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-[#009933] flex items-center justify-center text-2xl">💧</div>
+                <span class="text-xs font-extrabold">Catat Pupuk</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-3 border-t border-slate-200 bg-white grid grid-cols-3 text-center text-[11px] font-bold">
+            <div class="text-[#009933]">🏠<br/>Beranda</div>
+            <div class="text-slate-400">🩺<br/>Klinik</div>
+            <div class="text-slate-400">🚚<br/>Logistik</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== ROW 2: 5 CORE MOBILE SCREENS (390x844) ==================== -->
+  <section>
+    <div class="text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-4">Bagian 2 — 5 Layar Utama Prototipe Mobile TaniPresisi (390 &times; 844 px)</div>
+    <div class="flex items-start gap-8">
+
+      <!-- FRAME 01: BERANDA (AMAN MENYEMPROT) -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">01 · Beranda &amp; Status Semprot</div>
+        <div class="mobile-frame">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700 bg-white">
+            <span>08:15</span><span>4G · 92%</span>
+          </div>
+          <div class="px-5 pt-4 flex-1">
+            <div class="flex items-start justify-between mb-5">
+              <div>
+                <div class="text-[22px] font-extrabold text-slate-900 leading-tight">Selamat Pagi,</div>
+                <div class="text-[15px] font-semibold text-slate-500 mt-0.5">Pak Budi</div>
+              </div>
+              <div class="px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-700">📍 Sleman, DIY</div>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden mb-6">
+              <div class="p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-2xl">☀️</div>
+                  <div>
+                    <div class="text-2xl font-extrabold text-slate-900 leading-none">32°C</div>
+                    <div class="text-xs font-medium text-slate-500 mt-1">Cerah Berawan</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[11px] font-medium text-slate-500">Peluang Hujan</div>
+                  <div class="text-lg font-extrabold text-blue-600">10%</div>
+                </div>
+              </div>
+              <div class="px-4 py-3 bg-[#ECFDF5] text-[#008A2E] border-t border-emerald-100 flex items-center justify-center gap-2 text-xs font-extrabold">
+                ✓ Aman untuk Menyemprot
+              </div>
+            </div>
+
+            <div class="text-sm font-extrabold text-slate-900 mb-3.5">Aksi Cepat</div>
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">📷</div>
+                <span class="text-xs font-extrabold">Pindai Penyakit</span>
+              </div>
+              <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl">🧪</div>
+                <span class="text-xs font-extrabold">Hitung Dosis</span>
+              </div>
+              <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl">🚚</div>
+                <span class="text-xs font-extrabold">Pesan Truk</span>
+              </div>
+              <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-[#009933] flex items-center justify-center text-2xl">💧</div>
+                <span class="text-xs font-extrabold">Catat Pupuk</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-3 border-t border-slate-200 bg-white grid grid-cols-3 text-center text-[11px] font-bold">
+            <div class="text-[#009933]">🏠<br/>Beranda</div>
+            <div class="text-slate-400">🩺<br/>Klinik</div>
+            <div class="text-slate-400">🚚<br/>Logistik</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 02: KLINIK / PEMINDAI DAUN -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">02 · Klinik: Pemindai Daun AI</div>
+        <div class="mobile-frame">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700 bg-white">
+            <span>08:15</span><span>4G · 92%</span>
+          </div>
+          <div class="relative h-44 bg-gradient-to-br from-[#3D2E0A] via-[#6B5416] to-[#2B1F06] shrink-0">
+            <div class="p-3 flex justify-between items-start">
+              <span class="px-2.5 py-1 rounded-full bg-white text-slate-800 text-[10px] font-bold">📷 Pemindai Daun</span>
+              <span class="px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold">Demo AI</span>
+            </div>
+            <div class="w-24 h-16 rounded-lg border-2 border-emerald-400 mx-auto mt-1 relative bg-emerald-400/10 flex items-center justify-center">
+              <span class="absolute -top-4 px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 text-[8px] font-extrabold whitespace-nowrap">Area bercak terdeteksi</span>
+            </div>
+            <div class="absolute bottom-2.5 inset-x-3 flex justify-between items-center">
+              <span class="text-[10px] font-bold text-white">Pemindaian selesai</span>
+              <span class="px-2.5 py-1 rounded-full bg-white text-slate-900 text-[10px] font-bold">📷 Pindai ulang</span>
+            </div>
+          </div>
+          <div class="p-4 flex-1 space-y-3">
+            <div>
+              <div class="text-[10px] font-extrabold text-[#009933]">✓ HASIL PEMINDAIAN</div>
+              <div class="text-base font-extrabold text-slate-900">Bercak Daun <span class="font-medium text-slate-500">(Cercospora)</span></div>
+            </div>
+            <div class="p-3 rounded-2xl bg-[#ECFDF5] border border-emerald-100">
+              <div class="flex justify-between text-xs font-bold mb-1.5"><span>Tingkat keyakinan AI</span><span class="text-[#009933]">95%</span></div>
+              <div class="w-full h-2 rounded-full bg-emerald-200 overflow-hidden"><div class="h-full bg-[#009933]" style="width:95%"></div></div>
+            </div>
+            <div class="text-xs text-slate-600 leading-relaxed">
+              <strong class="text-slate-900 block">Rekomendasi perawatan</strong>
+              Pertimbangkan fungisida organik yang terdaftar untuk tanaman Anda. Ikuti dosis pada label produk.
+            </div>
+            <div class="w-full py-3 rounded-2xl bg-[#009933] text-white text-center text-xs font-extrabold">Beli Obat / Lihat Solusi &gt;</div>
+            <div class="p-3 rounded-2xl bg-[#F0FDF4] border border-emerald-200 text-[11px] space-y-1">
+              <div class="font-extrabold text-[#14532D]">Langkah perawatan</div>
+              <div>1. Pisahkan daun bergejala &amp; bersihkan alat.</div>
+              <div>2. Kurangi kelembapan &amp; perbaiki sirkulasi udara.</div>
+              <div>3. Konsultasikan produk organik ke penyuluh/toko.</div>
+              <div class="text-[10px] font-bold text-[#009933] pt-0.5">Pembelian belum tersedia dalam prototipe ini.</div>
+            </div>
+          </div>
+          <div class="px-6 py-3 border-t border-slate-200 bg-white grid grid-cols-3 text-center text-[11px] font-bold">
+            <div class="text-slate-400">🏠<br/>Beranda</div>
+            <div class="text-[#009933]">🩺<br/>Klinik</div>
+            <div class="text-slate-400">🚚<br/>Logistik</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 03: KALKULATOR DOSIS -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">03 · Kalkulator Dosis Pupuk</div>
+        <div class="mobile-frame">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700 bg-white">
+            <span>08:15</span><span>4G · 92%</span>
+          </div>
+          <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-[#009933] font-bold flex items-center justify-center">←</div>
+            <div class="text-sm font-extrabold">Hitung Dosis</div>
+          </div>
+          <div class="p-4 flex-1 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">🧪</div>
+              <div>
+                <div class="text-sm font-extrabold">Kalkulator Dosis</div>
+                <div class="text-[10px] text-slate-500">Pupuk &amp; pestisida, sesuai luas lahan</div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-1"><span>Luas Lahan (Hektar)</span><span class="text-[#009933]">1 ha · 10.000 m²</span></div>
+              <div class="px-3 py-2 rounded-xl bg-white border border-slate-200 flex justify-between text-sm font-extrabold mb-2"><span>1</span><span class="text-[#009933]">ha</span></div>
+              <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-bold">
+                <div class="py-1.5 rounded-lg bg-white border border-slate-200">m²</div>
+                <div class="py-1.5 rounded-lg bg-white border border-slate-200">are</div>
+                <div class="py-1.5 rounded-lg bg-[#ECFDF5] border-2 border-[#009933] text-[#009933]">ha</div>
+                <div class="py-1.5 rounded-lg bg-white border border-slate-200">acre</div>
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold mb-1">Jenis Tanaman</div>
+              <div class="grid grid-cols-2 gap-2 text-center text-xs font-extrabold">
+                <div class="py-2 rounded-xl bg-purple-50 border-2 border-purple-600 text-purple-700">Padi</div>
+                <div class="py-2 rounded-xl bg-white border border-slate-200 text-slate-600">Jagung</div>
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold mb-1">Merk Pupuk/Pestisida</div>
+              <div class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold flex justify-between"><span>Urea - contoh produk</span><span>⌄</span></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#ECFDF5] border border-emerald-200 space-y-2">
+              <div class="text-[10px] font-extrabold text-[#008A2E]">✓ Rekomendasi Dosis</div>
+              <div class="font-mono-code text-2xl font-extrabold text-[#064E3B]">25 Kg Urea</div>
+              <div class="flex justify-between text-xs border-t border-emerald-200 pt-2"><span>Total kebutuhan</span><strong class="font-mono-code">25 Kg</strong></div>
+              <div class="p-2 rounded-xl bg-white text-xs font-extrabold text-purple-700">💧 Volume Air: 200 Liter</div>
+            </div>
+            <div class="w-full py-3 rounded-2xl bg-[#009933] text-white text-center text-xs font-extrabold">✓ Simpan Rekomendasi</div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[9.5px] text-amber-900">⚠️ Simulasi, bukan panduan aplikasi. Konfirmasikan dosis nyata dengan penyuluh.</div>
+          </div>
+          <div class="px-6 py-3 border-t border-slate-200 bg-white grid grid-cols-3 text-center text-[11px] font-bold">
+            <div class="text-slate-400">🏠<br/>Beranda</div>
+            <div class="text-[#009933]">🩺<br/>Klinik</div>
+            <div class="text-slate-400">🚚<br/>Logistik</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 04: LOGISTIK / PESAN TRUK PANEN -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">04 · Logistik: Pesan Truk (Patungan ON)</div>
+        <div class="mobile-frame">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700 bg-white">
+            <span>08:15</span><span>4G · 92%</span>
+          </div>
+          <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-[#009933] font-bold flex items-center justify-center">←</div>
+            <div class="text-sm font-extrabold">Pesan Truk</div>
+          </div>
+          <div class="p-4 flex-1 space-y-4">
+            <div class="text-lg font-extrabold text-slate-900">Pesan Truk Panen</div>
+            <div class="p-4 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-5">
+              <div>
+                <div class="text-xs font-bold text-slate-700 mb-2">Jenis Panen</div>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs font-extrabold">
+                  <div class="py-2.5 rounded-xl bg-[#ECFDF5] border-2 border-[#009933] text-[#009933]">Padi</div>
+                  <div class="py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600">Jagung</div>
+                  <div class="py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600">Lainnya</div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-2">
+                  <span>Estimasi Berat</span>
+                  <span class="font-mono-code text-[#009933] font-extrabold">2.0 Ton</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold">-</div>
+                  <div class="flex-1 h-2 rounded-full bg-slate-200 relative"><div class="h-full bg-[#009933] rounded-full" style="width:35%"></div></div>
+                  <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold">+</div>
+                </div>
+                <div class="text-center text-[10px] text-slate-400 mt-1.5">0,5–5 ton · Kelipatan 0,5 ton</div>
+              </div>
+              <div class="pt-3 border-t border-slate-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-extrabold">👥 Patungan Muatan</div>
+                    <div class="text-[11px] text-slate-500">Berbagi biaya truk dengan petani sekitar</div>
+                  </div>
+                  <div class="w-12 h-7 rounded-full bg-[#009933] p-1 flex justify-end items-center"><div class="w-5 h-5 rounded-full bg-white shadow"></div></div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">✓</div>
+                  <div>
+                    <div class="text-xs font-extrabold text-blue-950">Simulasi cocok: Pak Budi</div>
+                    <div class="text-[11px] text-blue-700">Jarak 200m · Kapasitas sisa pas</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="w-full py-4 rounded-2xl bg-[#009933] text-white text-center text-sm font-extrabold shadow-md">Pesan Truk Sekarang &gt;</div>
+          </div>
+          <div class="px-6 py-3 border-t border-slate-200 bg-white grid grid-cols-3 text-center text-[11px] font-bold">
+            <div class="text-slate-400">🏠<br/>Beranda</div>
+            <div class="text-slate-400">🩺<br/>Klinik</div>
+            <div class="text-[#009933]">🚚<br/>Logistik</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 05: CATAT PUPUK -->
+      <div>
+        <div class="text-xs font-bold text-slate-700 mb-2">05 · Catat Pupuk &amp; Riwayat</div>
+        <div class="mobile-frame">
+          <div class="px-6 pt-5 pb-3 flex justify-between text-xs font-bold text-slate-700 bg-white">
+            <span>08:15</span><span>4G · 92%</span>
+          </div>
+          <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-[#009933] font-bold flex items-center justify-center">←</div>
+            <div class="text-sm font-extrabold">Catat Pupuk</div>
+          </div>
+          <div class="p-4 flex-1 space-y-3.5">
+            <div class="p-4 rounded-3xl bg-[#ECFDF5] border border-emerald-200">
+              <div class="text-xs font-bold text-[#008A2E] mb-1">💧 Total Pupuk Bulan Ini</div>
+              <div class="font-mono-code text-3xl font-extrabold text-[#064E3B]">150 <span class="text-base">Kg</span></div>
+              <div class="text-[11px] text-emerald-800">Catatan pemupukan · Desember 2026</div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-extrabold">Riwayat Pemupukan</div>
+              <span class="px-3 py-1.5 rounded-xl bg-[#009933] text-white text-[11px] font-extrabold">+ Tambah Catatan</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2 text-[11px]">
+              <div class="font-extrabold text-slate-900">Catatan Pemupukan Baru</div>
+              <div class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200">14/12/2026</div>
+              <div class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-400">Contoh: NPK Phonska</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200">50 Kg</div>
+                <div class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-400">Sawah Utara</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1 text-center font-bold">
+                <div class="py-2 rounded-lg bg-slate-100 text-slate-600">Batal</div>
+                <div class="py-2 rounded-lg bg-[#009933] text-white">Simpan Catatan</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="p-3 rounded-2xl bg-white border border-slate-200 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#ECFDF5] text-[#008A2E] flex flex-col items-center justify-center font-extrabold text-xs"><span>14</span><span class="text-[9px]">Des</span></div>
+                <div>
+                  <div class="text-xs font-extrabold">Urea — 100 Kg</div>
+                  <div class="text-[10px] text-slate-500">📍 Sawah Selatan · 2026-12-14</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-slate-200 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#ECFDF5] text-[#008A2E] flex flex-col items-center justify-center font-extrabold text-xs"><span>14</span><span class="text-[9px]">Des</span></div>
+                <div>
+                  <div class="text-xs font-extrabold">NPK Phonska — 50 Kg</div>
+                  <div class="text-[10px] text-slate-500">📍 Sawah Utara · 2026-12-14</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-3 border-t border-slate-200 bg-white grid grid-cols-3 text-center text-[11px] font-bold">
+            <div class="text-[#009933]">🏠<br/>Beranda</div>
+            <div class="text-slate-400">🩺<br/>Klinik</div>
+            <div class="text-slate-400">🚚<br/>Logistik</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
